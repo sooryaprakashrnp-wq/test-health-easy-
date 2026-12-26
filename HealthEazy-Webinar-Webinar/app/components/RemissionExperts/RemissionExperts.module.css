@@ -1,0 +1,606 @@
+/* ==========================================================================
+   REMISSION EXPERTS — CLEAN 3D CUTOUT SLIDER
+   100% Synced UI/UX Design System with Fluid Responsiveness
+   ========================================================================== */
+
+.expertsSection {
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  padding: 96px 0 108px;
+  background: radial-gradient(ellipse 100% 70% at 50% 10%, #FFFFFF 0%, #F8FAFC 60%, #F1F5F9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.anchorOffset {
+  position: absolute;
+  top: -80px;
+  left: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Fluid ambient light auras (synced with WebinarHost / Transformation) */
+.ambientGlowLeft {
+  position: absolute;
+  top: 15%;
+  left: -5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, rgba(15, 23, 42, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientGlowRight {
+  position: absolute;
+  bottom: 5%;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, rgba(16, 185, 129, 0.06) 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle dotted grid matrix background */
+.dotMatrixBg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. EXPANSIVE MINIMAL HEADER (100% SYNCED ACROSS ALL COMPONENTS)
+   ══════════════════════════════════════════════════════════════════════════ */
+.headerWrapper {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Top Pill Badge */
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.32rem 0.88rem;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  color: #047857;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.sparkleIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+/* Main Heading */
+.mainTitle {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+}
+
+/* Title Highlight with Gradient & Underline */
+.titleHighlight {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #0F172A 0%, #059669 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.titleUnderline {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(90deg, #10B981, #059669, transparent);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+/* Subtitle */
+.subtitleText {
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+  max-width: 680px;
+  font-weight: 450;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. CONTINUOUS SLIDING CUTOUTS MARQUEE
+   ══════════════════════════════════════════════════════════════════════════ */
+.marqueeWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+  padding: 12px 0 6px;
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 1) 4%,
+      rgba(0, 0, 0, 1) 96%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 1) 4%,
+      rgba(0, 0, 0, 1) 96%,
+      transparent 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.marqueeTrack {
+  display: flex;
+  align-items: flex-start;
+  gap: 44px;
+  width: max-content;
+  animation: marqueeSlide 45s linear infinite;
+  padding: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.marqueeWrapper:hover .marqueeTrack,
+.marqueeWrapper:active .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── Individual Expert Cutout Column ── */
+.expertSlide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 245px;
+  flex-shrink: 0;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.expertSlide:focus-visible {
+  outline: 2px solid #10B981;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Image Container with Halo & Pedestal Lighting */
+.imageContainer {
+  position: relative;
+  width: 230px;
+  height: 275px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.haloGlow {
+  position: absolute;
+  top: 15%;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(244, 252, 248, 0.05) 60%, transparent 80%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.pedestalShadow {
+  position: absolute;
+  bottom: 2px;
+  width: 65%;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(6, 62, 48, 0.14) 0%, transparent 70%);
+  filter: blur(5px);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.cutoutImage {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 100%;
+  max-height: 275px;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
+  transition: transform 0.35s ease, filter 0.35s ease;
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 64%,
+      rgba(0, 0, 0, 0.88) 78%,
+      rgba(0, 0, 0, 0.3) 92%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 64%,
+      rgba(0, 0, 0, 0.88) 78%,
+      rgba(0, 0, 0, 0.3) 92%,
+      transparent 100%);
+}
+
+/* Individual scaled experts to harmonize heights */
+.cutoutImage.karthikeyan,
+.karthikeyan,
+.cutoutImage.sarvajith,
+.sarvajith,
+.cutoutImage.rajkiran,
+.rajkiran,
+.cutoutImage.sivapakkiyam,
+.sivapakkiyam {
+  transform: scale(1.1);
+}
+
+.cutoutImage.ramya,
+.ramya {
+  transform: scale(1.07);
+}
+
+.cutoutImage.perarasu,
+.perarasu {
+  transform: scale(0.98);
+}
+
+.cutoutImage.niraimathi,
+.niraimathi,
+.cutoutImage.muthulakshmi,
+.muthulakshmi,
+.cutoutImage.sudharshan,
+.sudharshan,
+.cutoutImage.sneha,
+.sneha {
+  transform: scale(1.04);
+}
+
+/* Desktop Hover Animations */
+@media (hover: hover) and (pointer: fine) {
+  .expertSlide:hover {
+    transform: translateY(-6px);
+  }
+
+  .expertSlide:hover .cutoutImage {
+    filter: drop-shadow(0 14px 22px rgba(6, 62, 48, 0.15));
+  }
+}
+
+/* Text Information */
+.expertInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 14px;
+  width: 100%;
+  max-width: 245px;
+  padding: 0 4px;
+  gap: 3px;
+  box-sizing: border-box;
+  min-height: 80px;
+  justify-content: flex-start;
+}
+
+.expertName {
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  font-weight: 850;
+  color: #063E30;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-family: var(--font-heading), sans-serif;
+  text-align: center;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.expertRole {
+  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+  font-weight: 750;
+  color: #059669;
+  margin: 0;
+  line-height: 1.28;
+  text-align: center;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.expertCredentials {
+  font-size: clamp(0.68rem, 0.8vw, 0.74rem);
+  font-weight: 500;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.3;
+  text-align: center;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. RESPONSIVE BREAKPOINTS (TABLET, MOBILE, SMALL SCREENS)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .expertsSection {
+    padding: 72px 0 84px;
+    gap: 36px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .marqueeTrack {
+    gap: 34px;
+    animation-duration: 38s;
+  }
+
+  .expertSlide {
+    width: 220px;
+  }
+
+  .imageContainer {
+    width: 205px;
+    height: 250px;
+  }
+
+  .cutoutImage {
+    max-height: 250px;
+  }
+
+  .expertInfo {
+    max-width: 220px;
+    margin-top: 10px;
+    min-height: 76px;
+  }
+}
+
+/* Mobile Devices (max-width: 767px) */
+@media (max-width: 767px) {
+  .expertsSection {
+    padding: 56px 0 64px;
+    gap: 28px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .headerWrapper {
+    gap: 10px;
+  }
+
+  .badgePill {
+    font-size: 0.68rem;
+    padding: 0.26rem 0.72rem;
+    gap: 5px;
+    letter-spacing: 0.03em;
+    max-width: 95%;
+  }
+
+  .sparkleIcon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.45rem, 5.2vw, 1.95rem);
+    line-height: 1.22;
+  }
+
+  .subtitleText {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .marqueeWrapper {
+    mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 1) 3%,
+        rgba(0, 0, 0, 1) 97%,
+        transparent 100%);
+    -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 1) 3%,
+        rgba(0, 0, 0, 1) 97%,
+        transparent 100%);
+    padding: 8px 0 4px;
+  }
+
+  .marqueeTrack {
+    gap: 24px;
+    animation-duration: 32s;
+  }
+
+  .expertSlide {
+    width: 190px;
+  }
+
+  .imageContainer {
+    width: 178px;
+    height: 218px;
+  }
+
+  .cutoutImage {
+    max-height: 218px;
+  }
+
+  .expertInfo {
+    max-width: 190px;
+    margin-top: 8px;
+    min-height: 72px;
+    gap: 2px;
+  }
+
+  .expertName {
+    font-size: 0.96rem;
+  }
+
+  .expertRole {
+    font-size: 0.76rem;
+  }
+
+  .expertCredentials {
+    font-size: 0.68rem;
+  }
+}
+
+/* Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .expertsSection {
+    padding: 48px 12px 54px;
+  }
+
+  .container {
+    gap: 22px;
+  }
+
+  .marqueeTrack {
+    gap: 18px;
+    animation-duration: 28s;
+  }
+
+  .expertSlide {
+    width: 168px;
+  }
+
+  .imageContainer {
+    width: 156px;
+    height: 194px;
+  }
+
+  .cutoutImage {
+    max-height: 194px;
+  }
+
+  .expertInfo {
+    max-width: 168px;
+    margin-top: 6px;
+    min-height: 68px;
+  }
+
+  .expertName {
+    font-size: 0.90rem;
+    line-height: 1.22;
+  }
+
+  .expertRole {
+    font-size: 0.72rem;
+    line-height: 1.24;
+  }
+
+  .expertCredentials {
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+  .marqueeTrack {
+    gap: 14px;
+    animation-duration: 25s;
+  }
+
+  .expertSlide {
+    width: 152px;
+  }
+
+  .imageContainer {
+    width: 142px;
+    height: 178px;
+  }
+
+  .cutoutImage {
+    max-height: 178px;
+  }
+
+  .expertInfo {
+    max-width: 152px;
+    min-height: 64px;
+  }
+
+  .expertName {
+    font-size: 0.84rem;
+  }
+
+  .expertRole {
+    font-size: 0.68rem;
+  }
+
+  .expertCredentials {
+    font-size: 0.60rem;
+  }
+}

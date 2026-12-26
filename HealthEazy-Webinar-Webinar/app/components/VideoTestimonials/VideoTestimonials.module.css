@@ -1,0 +1,955 @@
+/* ─────────────────────────────────────────────────────────────
+   VIDEO TESTIMONIALS SHOWCASE CARD
+   • Vibrant signature emerald green palette
+   • Next/Prev buttons merged with card on left & right across all screens (Mobile & Desktop)
+   • Badge inside video section content center-aligned on mobile
+   • Section header badge & title center-aligned
+   • Compact, balanced button sizing
+───────────────────────────────────────────────────────────── */
+
+.section {
+  position: relative;
+  padding: 5rem 1.25rem 4.5rem;
+  background: #f8fafc;
+  color: #0f172a;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 1rem 2.5rem;
+  }
+}
+
+/* Ambient glow accents */
+.ambientGlowTop {
+  position: absolute;
+  top: -10%;
+  left: 25%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.09) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientGlowBottom {
+  position: absolute;
+  bottom: -10%;
+  right: 15%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.06) 0%, transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. EXPANSIVE CENTERED HEADER
+   ══════════════════════════════════════════════════════════════════════════ */
+.headerWrapper {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .headerWrapper {
+    margin-bottom: 1.5rem;
+    gap: 0.65rem;
+  }
+}
+
+/* Top Section Badge — Centered */
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin: 0 auto;
+  gap: 7px;
+  padding: 0.35rem 0.92rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  color: #047857;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.sparkleIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+/* Main Section Heading */
+.mainTitle {
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(1.6rem, 2.5vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (max-width: 768px) {
+  .mainTitle {
+    font-size: clamp(1.3rem, 5.2vw, 1.65rem);
+    line-height: 1.3;
+    text-align: center;
+  }
+}
+
+/* Title Highlight with Gradient & Underline */
+.titleHighlight {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #0f172a 0%, #059669 50%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.titleUnderline {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #10b981, #059669, transparent);
+  border-radius: 3px;
+  box-shadow: 0 1px 5px rgba(16, 185, 129, 0.3);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARD WRAPPER WITH FLOATING NEXT/PREV ARROWS
+   Merged with the card's left & right edges across all screens
+───────────────────────────────────────────────────────────── */
+.cardWrapper {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.cardArrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #e2e8f0;
+  color: #15803d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow:
+    0 8px 20px -3px rgba(0, 0, 0, 0.16),
+    0 3px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardArrowBtnLeft {
+  left: 16px;
+}
+
+.cardArrowBtnRight {
+  right: 16px;
+}
+
+@media (min-width: 1340px) {
+  .cardArrowBtnLeft {
+    left: -20px;
+    background: #ffffff;
+  }
+
+  .cardArrowBtnRight {
+    right: -20px;
+    background: #ffffff;
+  }
+}
+
+.cardArrowBtn:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 12px 28px -3px rgba(22, 163, 74, 0.45);
+}
+
+.cardArrowBtn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* On Mobile & Tablet: Exactly collinear with the video seek bar line (bottom of 16:9 video) */
+@media (max-width: 899px) {
+  .cardArrowBtn {
+    display: flex;
+    top: calc((100vw - 2rem) * 9 / 16);
+    top: min(calc(100cqw * 9 / 16), 420px);
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    z-index: 25;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    color: #15803d;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  .cardArrowBtnLeft {
+    left: -10px;
+  }
+
+  .cardArrowBtnRight {
+    right: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardArrowBtn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cardArrowBtnLeft {
+    left: -4px;
+  }
+
+  .cardArrowBtnRight {
+    right: -4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cardArrowBtn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cardArrowBtnLeft {
+    left: -2px;
+  }
+
+  .cardArrowBtnRight {
+    right: -2px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SHOWCASE CARD FRAME
+   Original Rich Emerald Backdrop
+───────────────────────────────────────────────────────────── */
+.cardFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 520px;
+  max-height: 600px;
+  border-radius: 30px;
+  overflow: hidden;
+  /* Original signature rich emerald gradient */
+  background: linear-gradient(135deg,
+      #14532d 0%,
+      #15803d 30%,
+      #16a34a 55%,
+      #052e16 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 22px 55px -12px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(34, 197, 94, 0.12);
+  display: flex;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) and (min-width: 900px) {
+  .cardFrame {
+    min-height: 480px;
+    max-height: 540px;
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 899px) {
+  .cardFrame {
+    aspect-ratio: auto;
+    flex-direction: column;
+    min-height: auto;
+    max-height: none;
+    border-radius: 22px;
+    background: #020603;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardFrame {
+    border-radius: 18px;
+  }
+}
+
+/* ── Widescreen Video Container ── */
+.videoContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020603;
+  z-index: 1;
+}
+
+/* On mobile/tablet: Maintain true 16:9 ratio */
+@media (max-width: 899px) {
+  .videoContainer {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+  }
+}
+
+/* THE VIDEO: 100% full width */
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  cursor: pointer;
+}
+
+/* THE THUMBNAIL (POSTER): GPU-accelerated smooth fade, no flicker */
+.videoPosterImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 2;
+  cursor: pointer;
+  /* GPU layer promotion prevents repaint flash on play/pause */
+  will-change: opacity;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.videoPosterHidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  /* Delay visibility change so opacity transition completes first */
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s !important;
+}
+
+/* Subtle dark vignette */
+.videoVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.05) 50%,
+      rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+/* ── Central Frosted Play Button ── */
+.centerPlayBtn {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 20px rgba(34, 197, 94, 0.3);
+}
+
+.centerPlayBtnMid {
+  left: 50% !important;
+}
+
+/* Before video starts: play button stays at 72% (right side, not overlapping green panel) */
+.centerPlayBtnInitial {
+  left: 72%;
+}
+
+/* On desktop, before start it is at 72%; when paused after starting, it is centered at 50% */
+@media (min-width: 900px) {
+  .centerPlayBtnInitial {
+    left: 72% !important;
+  }
+  .centerPlayBtnMid {
+    left: 50% !important;
+  }
+}
+
+.centerPlayBtn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 14px 40px rgba(34, 197, 94, 0.55);
+}
+
+.centerPlayBtn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.playPulseRing {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: playPulse 2.4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+  pointer-events: none;
+}
+
+@keyframes playPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .centerPlayBtn {
+    left: 50%;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .centerPlayBtn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ── Top-Right Controls (Sound & Pause) ── */
+.videoTopControls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+@media (max-width: 480px) {
+  .videoTopControls {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+.iconControlBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 480px) {
+  .iconControlBtn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.iconControlBtn:hover {
+  background: rgba(34, 197, 94, 0.7);
+  border-color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* ── Bottom Scrubber Progress Bar ── */
+.videoProgressBarTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.videoProgressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #86efac);
+  transition: width 0.1s linear;
+  position: relative;
+}
+
+.videoProgressBarFill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   THE ORGANIC WAVY OVERLAY
+   Original Signature Vibrant Emerald Gradient
+───────────────────────────────────────────────────────────── */
+.organicWaveOverlay {
+  position: relative;
+  z-index: 3;
+  width: 48%;
+  min-height: 100%;
+  padding: 3.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Original signature vibrant emerald gradient */
+  background: linear-gradient(135deg,
+      rgba(21, 128, 61, 0.94) 0%,
+      rgba(34, 197, 94, 0.88) 45%,
+      rgba(74, 222, 128, 0.75) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  /* Organic wave cut on right edge */
+  clip-path: polygon(0 0,
+      91% 0,
+      96% 30%,
+      89% 62%,
+      97% 85%,
+      92% 100%,
+      0 100%);
+  box-shadow: 12px 0 35px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* On large screens: smoothly hide the green section when video is playing */
+@media (min-width: 900px) {
+  .organicWaveOverlayPlaying {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-24px);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 900px) {
+  .organicWaveOverlay {
+    width: 49%;
+    padding: 2.75rem 2.25rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .organicWaveOverlay {
+    width: 100%;
+    clip-path: none;
+    /* Original mobile rich emerald gradient */
+    background: linear-gradient(180deg,
+        rgba(22, 163, 74, 0.94) 0%,
+        rgba(21, 128, 61, 0.98) 100%);
+    padding: 2rem 1.5rem 1.75rem;
+    box-shadow: none;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .organicWaveOverlay {
+    padding: 1.35rem 1.15rem 1.35rem;
+  }
+}
+
+/* ── Content inside Organic Wave ── */
+.waveContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+  max-width: 460px;
+}
+
+@media (max-width: 899px) {
+  .waveContent {
+    max-width: 100%;
+    width: 100%;
+    gap: 0.85rem;
+  }
+}
+
+/* ── Badge inside Video Section Content ── */
+.pillBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.32rem 0.82rem;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Center-aligned on mobile as requested */
+@media (max-width: 899px) {
+  .pillBadge {
+    align-self: center;
+    margin: 0 auto;
+  }
+}
+
+/* Impactful headline on large screens */
+.slideHeading {
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 899px) {
+  .slideHeading {
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    line-height: 1.28;
+  }
+}
+
+/* Story quote */
+.slideQuote {
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 899px) {
+  .slideQuote {
+    font-size: 0.88rem;
+    line-height: 1.52;
+  }
+}
+
+/* ── White Pill Action Button ── */
+.ctaWhitePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: #15803d;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.58rem 1.35rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.22);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0.25rem;
+  text-decoration: none;
+}
+
+.ctaWhitePill:hover {
+  background: #f0fdf4;
+  color: #14532d;
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -3px rgba(0, 0, 0, 0.26), 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.ctaWhitePill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.ctaArrowIcon {
+  transition: transform 0.2s ease;
+}
+
+.ctaWhitePill:hover .ctaArrowIcon {
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+  .ctaWhitePill {
+    width: 100%;
+    justify-content: center;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FLOATING FROSTED GLASS SOCIAL BADGE
+───────────────────────────────────────────────────────────── */
+.floatingGlassBadge {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.88rem 1.2rem;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  max-width: 220px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (min-width: 900px) {
+  .floatingGlassBadgePlaying {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+}
+
+.floatingGlassBadge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+/* Overlapping Avatars Row */
+.avatarStackRow {
+  display: flex;
+  align-items: center;
+}
+
+.avatarCircle {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #0f172a;
+  overflow: hidden;
+  margin-left: -7px;
+  background: #1e293b;
+}
+
+.avatarCircle:first-child {
+  margin-left: 0;
+}
+
+.avatarProfileCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.avatarUser1 {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+}
+
+.avatarUser2 {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+}
+
+.avatarUser3 {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.avatarPlusCircle {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #0f172a;
+  background: #22c55e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -7px;
+  font-size: 0.9rem;
+  font-weight: 750;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.glassStatNumber {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-top: 0.2rem;
+  font-family: var(--font-outfit, sans-serif);
+}
+
+.glassStatLabel {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .floatingGlassBadge {
+    position: static;
+    margin: 1rem 1.5rem 1.5rem;
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.75rem 1.1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  .glassStatNumber {
+    font-size: 1.2rem;
+    margin-top: 0;
+  }
+
+  .glassStatLabel {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .floatingGlassBadge {
+    margin: 0.85rem 1rem 1rem;
+    padding: 0.6rem 0.85rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .floatingGlassBadge {
+    margin: 0.75rem 0.75rem 0.85rem;
+    padding: 0.5rem 0.7rem;
+    gap: 0.6rem;
+  }
+
+  .avatarCircle,
+  .avatarPlusCircle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .glassStatNumber {
+    font-size: 1.05rem;
+  }
+
+  .glassStatLabel {
+    font-size: 0.65rem;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MINIMAL SLIDE DOTS NAVIGATION (Clean & Centered)
+───────────────────────────────────────────────────────────── */
+.dotsNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+
+.dotBtn {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+}
+
+.dotBtn:hover {
+  background: #94a3b8;
+  transform: scale(1.15);
+}
+
+.dotBtnActive {
+  width: 28px;
+  background: #16a34a;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}

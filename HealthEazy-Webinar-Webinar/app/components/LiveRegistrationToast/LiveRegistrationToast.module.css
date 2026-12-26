@@ -1,0 +1,243 @@
+/* ==========================================================================
+   LIVE USER ACTIVITY / RECENT REGISTRATION TOAST
+   Clean, Premium, High-Converting Social Proof Toast Notification
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   POSITIONING CONTAINERS
+   -------------------------------------------------------------------------- */
+.toastContainer {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.bottomRight {
+  bottom: 1.5rem;
+  right: 1.5rem;
+}
+
+.bottomLeft {
+  bottom: 1.5rem;
+  left: 1.5rem;
+}
+
+.topRight {
+  top: 5.5rem;
+  right: 1.5rem;
+}
+
+.topLeft {
+  top: 5.5rem;
+  left: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   TOAST CARD
+   -------------------------------------------------------------------------- */
+.toastCard {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  max-width: 380px;
+}
+
+.toastCard:hover {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   THEME VARIANTS
+   -------------------------------------------------------------------------- */
+
+/* Variant 1: Clean Light (Default) */
+.toastCard.light {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 185, 129, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.05);
+  color: #0F172A;
+}
+
+.toastCard.light:hover {
+  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.2), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Variant 2: Dark Midnight / Obsidian */
+.toastCard.dark {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+}
+
+.toastCard.dark:hover {
+  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.25);
+  border-color: rgba(52, 211, 153, 0.6);
+}
+
+/* Variant 3: Frosted Glass */
+.toastCard.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  color: #0F172A;
+}
+
+/* Variant 4: Deep Emerald Alert */
+.toastCard.emerald {
+  background: linear-gradient(135deg, #022C22 0%, #064E3B 100%);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  box-shadow: 0 10px 30px rgba(2, 44, 34, 0.4);
+  color: #ECFDF5;
+}
+
+/* --------------------------------------------------------------------------
+   ICON & AVATAR
+   -------------------------------------------------------------------------- */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toastFire {
+  font-size: 1.15rem;
+  display: inline-block;
+  animation: flameWiggle 2s ease-in-out infinite;
+}
+
+@keyframes flameWiggle {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1.1) rotate(-4deg);
+  }
+
+  75% {
+    transform: scale(1.1) rotate(4deg);
+  }
+}
+
+.pulseBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10B981;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT TEXT
+   -------------------------------------------------------------------------- */
+.textContent {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.userName {
+  font-weight: 700;
+  color: inherit;
+}
+
+.dark .userName,
+.emerald .userName {
+  color: #34D399;
+}
+
+.userCity {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.actionTag {
+  color: #10B981;
+  font-weight: 600;
+}
+
+.dark .actionTag,
+.emerald .actionTag {
+  color: #6EE7B7;
+}
+
+.timeTag {
+  font-size: 0.76rem;
+  opacity: 0.65;
+  margin-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   CLOSE / DISMISS BUTTON
+   -------------------------------------------------------------------------- */
+.dismissBtn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.4;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+  margin-left: 4px;
+  border-radius: 50%;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dismissBtn:hover {
+  opacity: 0.9;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.dark .dismissBtn:hover,
+.emerald .dismissBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+
+  .bottomRight,
+  .bottomLeft {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .toastCard {
+    max-width: 100%;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.6rem 0.95rem;
+  }
+
+  .textContent {
+    font-size: 0.78rem;
+  }
+
+  .timeTag {
+    font-size: 0.72rem;
+  }
+}

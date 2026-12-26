@@ -1,0 +1,929 @@
+/* ==========================================================================
+   PROGRAM FOR WHOM — BALANCED HEALTH-TECH ORBITAL SYSTEM
+   Palette: Crisp White + Cool Slate (#0F172A) + Refined Mint Accents + Coral CTA
+   Clean, Spacious, Large Photo Nodes, Zero Overlap, Not Overly Green
+   ========================================================================== */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: 90px 24px 100px;
+  background: radial-gradient(ellipse 90% 50% at 50% 0%, #FFFFFF 0%, #F8FAFC 60%, #F1F5F9 100%);
+  overflow: hidden;
+}
+
+/* Subtle Neutral Ambient Glows */
+.ambientTop {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(14, 165, 233, 0.05) 50%, transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientBottom {
+  position: absolute;
+  bottom: -10%;
+  right: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 65%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ══════════════════════════════════════════
+   1. CLEAN MODERN HEADER
+   ══════════════════════════════════════════ */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.taglineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #047857;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.taglineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: livePulseAnim 1.8s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes livePulseAnim {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.title {
+  font-size: clamp(1.95rem, 2.7vw, 2.85rem);
+  font-weight: 860;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+  margin: 0 0 1rem 0;
+}
+
+.titleHighlight {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #0F172A 0%, #059669 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.titleUnderline {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #10B981, #059669, transparent);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.subtitle {
+  font-size: 0.925rem;
+  line-height: 1.62;
+  color: #64748B;
+  margin: 0 auto;
+  font-weight: 450;
+  max-width: 540px;
+  letter-spacing: 0.005em;
+}
+
+/* ══════════════════════════════════════════
+   2. SPACIOUS ORBITAL STAGE (760x760)
+   ══════════════════════════════════════════ */
+.orbitWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.orbitStage {
+  position: relative;
+  width: min(760px, 94vw);
+  height: min(760px, 94vw);
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbitSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbitTrackMain {
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 8;
+}
+
+.orbitTrackInner {
+  stroke: rgba(16, 185, 129, 0.15);
+  stroke-width: 1;
+  stroke-dasharray: 4 8;
+}
+
+.activeRay {
+  animation: rayFlow 2s linear infinite;
+}
+
+@keyframes rayFlow {
+  0% { stroke-dashoffset: 0; stroke-opacity: 0.6; }
+  50% { stroke-opacity: 1; }
+  100% { stroke-dashoffset: -16; stroke-opacity: 0.6; }
+}
+
+/* ──────────────────────────────────────────
+   LARGE CIRCULAR PHOTO SATELLITE NODES
+   ────────────────────────────────────────── */
+.orbitNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  outline: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nodeImageFrame {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3.5px solid #FFFFFF;
+  box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.28s ease;
+  background: #E2E8F0;
+}
+
+.nodePhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.nodeOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(15, 23, 42, 0.4) 100%);
+  pointer-events: none;
+}
+
+.nodeNumber {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.nodeLabel {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #1E293B;
+  white-space: nowrap;
+  background: #FFFFFF;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  transition: all 0.22s ease;
+  letter-spacing: -0.01em;
+}
+
+.orbitNode:hover .nodeImageFrame {
+  transform: scale(1.08);
+  border-color: #10B981;
+  box-shadow: 0 14px 34px -4px rgba(16, 185, 129, 0.3);
+}
+
+.orbitNode:hover .nodePhoto {
+  transform: scale(1.06);
+}
+
+.orbitNode:hover .nodeLabel {
+  color: #047857;
+  border-color: #10B981;
+  background: #F0FDF4;
+}
+
+.orbitNodeActive .nodeImageFrame {
+  border-color: #10B981;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22), 0 16px 40px -6px rgba(16, 185, 129, 0.4);
+  transform: scale(1.14);
+}
+
+.orbitNodeActive .nodeLabel {
+  background: #ECFDF5;
+  color: #047857;
+  font-weight: 850;
+  border-color: #10B981;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.2);
+  transform: translateY(2px);
+}
+
+/* ──────────────────────────────────────────
+   CENTRAL FOCAL CARD (Clearance: 100% No Overlap)
+   ────────────────────────────────────────── */
+.centerCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  z-index: 20;
+}
+
+.centerContent {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 
+    0 24px 60px -16px rgba(15, 23, 42, 0.16),
+    0 4px 16px rgba(0, 0, 0, 0.04);
+  padding: 24px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.centerHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.centerCategoryBadge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #64748B;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.centerFitBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  background: #ECFDF5;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  color: #059669;
+}
+
+/* Central Card Thumbnail Row */
+.centerThumbWrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: #F8FAFC;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.centerThumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.centerTitleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.centerTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+  margin: 0;
+  font-family: var(--font-heading, var(--font-sans));
+  letter-spacing: -0.015em;
+}
+
+.centerSubTag {
+  font-size: 0.72rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.centerDesc {
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 450;
+  text-align: left;
+  width: 100%;
+}
+
+/* Central Nav Controls */
+.centerNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.navArrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navArrow:hover {
+  background: #059669;
+  color: #FFFFFF;
+  border-color: #059669;
+  transform: scale(1.08);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.dotActive {
+  width: 16px;
+  border-radius: 9999px;
+  background: #10B981;
+}
+
+/* ──────────────────────────────────────────
+   MOBILE SELECTOR BAR (Hidden on Desktop)
+   ────────────────────────────────────────── */
+.mobileBar {
+  display: none;
+}
+
+/* ══════════════════════════════════════════
+   3. HERO-STYLE CORAL RED CTA
+   ══════════════════════════════════════════ */
+.ctaWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.1rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 50%, #B91C1C 100%);
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow:
+    0 14px 32px -6px rgba(220, 38, 38, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.ctaBtn:hover {
+  background: linear-gradient(135deg, #F87171 0%, #EF4444 50%, #DC2626 100%);
+  transform: translateY(-3px) scale(1.03) !important;
+  box-shadow: 0 22px 48px -4px rgba(220, 38, 38, 0.8);
+}
+
+.ctaBtn:active {
+  transform: translateY(1px) scale(0.97) !important;
+}
+
+.ctaHandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  line-height: 1;
+  animation: clickHandTap 1.4s infinite ease-in-out;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes clickHandTap {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-4px) rotate(-12deg) scale(1.18);
+  }
+  50% {
+    transform: translateY(3px) rotate(4deg) scale(0.92);
+  }
+  70% {
+    transform: translateY(-2px) rotate(-6deg) scale(1.06);
+  }
+}
+
+.ctaSubtext {
+  font-size: 0.82rem;
+  color: #64748B;
+  font-weight: 550;
+  margin: 0;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ══════════════════════════════════════════ */
+
+/* TABLETS & MEDIUM SCREENS (641px to 860px) */
+@media (max-width: 860px) and (min-width: 641px) {
+  .section {
+    padding: 70px 20px 80px;
+  }
+
+  .container {
+    gap: 36px;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 4.2vw, 2.35rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    text-align: center;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .orbitStage {
+    width: min(92vw, 620px);
+    height: min(92vw, 620px);
+    margin: 0 auto;
+  }
+
+  .nodeImageFrame {
+    width: 70px;
+    height: 70px;
+    border-width: 3px;
+  }
+
+  .nodeLabel {
+    font-size: 0.74rem;
+    padding: 5px 12px;
+  }
+
+  .centerCard {
+    width: 290px;
+  }
+
+  .centerContent {
+    padding: 20px 18px 16px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .centerTitle {
+    font-size: 0.98rem;
+  }
+
+  .centerDesc {
+    font-size: 0.82rem;
+  }
+}
+
+/* SMARTPHONES & MOBILE SCREENS (<= 640px) */
+@media (max-width: 640px) {
+  .section {
+    padding: 50px 6px 64px;
+    overflow-x: clip;
+  }
+
+  .container {
+    gap: 24px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+  }
+
+  .title {
+    font-size: clamp(1.42rem, 5.2vw, 1.85rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    margin: 0.25rem auto 1.15rem;
+    text-align: center;
+    padding: 0 0.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .titleMainText {
+    display: block;
+  }
+
+  .titleHighlight {
+    display: inline-block;
+    width: fit-content;
+    margin: 0.25rem auto 0;
+  }
+
+  .subtitle {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #64748B;
+    margin: 0 auto 0.5rem;
+    text-align: center;
+    padding: 0 0.4rem;
+    max-width: 480px;
+  }
+
+  .taglineBadge {
+    font-size: 0.65rem;
+    padding: 0.24rem 0.65rem;
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.02em;
+  }
+
+  .taglineDot {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* MOBILE ORBITAL STAGE (Full-width, expansive wide circular orbit) */
+  .orbitWrapper {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    touch-action: manipulation;
+    overflow: visible;
+  }
+
+  .orbitStage {
+    width: 100%;
+    max-width: 440px;
+    height: 500px;
+    margin: 0 auto;
+    position: relative;
+    display: block;
+  }
+
+  .orbitSvg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .orbitNode {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 10;
+  }
+
+  .nodeImageFrame {
+    width: 62px;
+    height: 62px;
+    border-width: 2.5px;
+    border-color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  }
+
+  .nodeNumber {
+    font-size: 0.58rem;
+    font-weight: 800;
+    bottom: 3px;
+  }
+
+  /* Clean mobile UX: Non-active labels hidden to eliminate clutter; Active node displays glowing pill */
+  .nodeLabel {
+    display: none;
+  }
+
+  .orbitNodeActive {
+    z-index: 25;
+  }
+
+  .orbitNodeActive .nodeImageFrame {
+    transform: scale(1.12);
+    border-color: #10B981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3), 0 10px 24px rgba(16, 185, 129, 0.45);
+  }
+
+  .orbitNodeActive .nodeLabel {
+    display: inline-flex;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2.5px 8px;
+    border-radius: 9999px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1.5px solid #10B981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Profiles 02 and 06 show title on top on mobile */
+  .labelOnTop.orbitNodeActive .nodeLabel,
+  .labelOnTop .nodeLabel {
+    top: auto !important;
+    bottom: calc(100% + 5px) !important;
+  }
+
+  /* MOBILE CENTRAL FOCAL CARD (Compact size with extra clearance) */
+  .centerCard {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(200px, 58vw, 222px);
+    z-index: 20;
+    touch-action: pan-y;
+  }
+
+  .centerContent {
+    padding: 10px 10px 8px;
+    border-radius: 16px;
+    gap: 5px;
+    border: 1.5px solid #E2E8F0;
+    box-shadow:
+      0 12px 30px -8px rgba(15, 23, 42, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+
+  .centerHeaderRow {
+    gap: 5px;
+  }
+
+  .centerCategoryBadge {
+    font-size: 0.52rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+  }
+
+  .centerFitBadge {
+    font-size: 0.52rem;
+    padding: 1.5px 5px;
+    gap: 2.5px;
+  }
+
+  .centerFitBadge svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  .centerThumbWrap {
+    padding: 3.5px 6px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+
+  .centerThumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .centerTitle {
+    font-size: 0.80rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .centerSubTag {
+    font-size: 0.52rem;
+  }
+
+  .centerDesc {
+    font-size: 0.68rem;
+    line-height: 1.36;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .centerNav {
+    padding-top: 4px;
+    margin-top: 0;
+  }
+
+  .navArrow {
+    width: 22px;
+    height: 22px;
+  }
+
+  .navArrow svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .dots {
+    gap: 3.5px;
+  }
+
+  .dot {
+    width: 4.5px;
+    height: 4.5px;
+  }
+
+  .dotActive {
+    width: 12px;
+  }
+
+  .ctaBtn {
+    padding: 0.95rem 1.8rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* SMALL MOBILE SCREENS (<= 360px) */
+@media (max-width: 360px) {
+  .section {
+    padding: 42px 4px 50px;
+  }
+
+  .taglineBadge {
+    font-size: 0.60rem;
+    padding: 0.2rem 0.55rem;
+  }
+
+  .title {
+    font-size: clamp(1.32rem, 5vw, 1.65rem);
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    font-size: 0.80rem;
+    line-height: 1.45;
+  }
+
+  .orbitStage {
+    max-width: 100%;
+    height: 470px;
+  }
+
+  .centerCard {
+    width: clamp(188px, 60vw, 204px);
+  }
+
+  .nodeImageFrame {
+    width: 50px;
+    height: 50px;
+  }
+
+  .centerContent {
+    padding: 8px 8px 7px;
+    gap: 4px;
+  }
+
+  .centerThumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .centerTitle {
+    font-size: 0.74rem;
+  }
+
+  .centerDesc {
+    font-size: 0.65rem;
+    line-height: 1.30;
+    -webkit-line-clamp: 3;
+  }
+}

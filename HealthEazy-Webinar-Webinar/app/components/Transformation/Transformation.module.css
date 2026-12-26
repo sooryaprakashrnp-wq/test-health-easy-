@@ -1,0 +1,609 @@
+/* ==========================================================================
+   TRANSFORMATION TABLE COMPONENT — CLINICAL COMPARISON DESIGN
+   Desktop: Full 3-column clinical comparison table
+   Mobile: Exact same 3-column table with smooth horizontal swipe + sticky anchor column
+   Color Palette: Deep Slate (#0F172A), Emerald (#059669 / #10B981), Rose (#DC2626)
+   ========================================================================== */
+
+.transformationSection {
+  position: relative;
+  width: 100%;
+  padding: 96px 24px 108px;
+  background: radial-gradient(ellipse 100% 70% at 50% 10%, #FFFFFF 0%, #F8FAFC 60%, #F1F5F9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Ambient Soft Light Glows */
+.ambientGlowLeft {
+  position: absolute;
+  top: 15%;
+  left: -8%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, rgba(15, 23, 42, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientGlowRight {
+  position: absolute;
+  bottom: 10%;
+  right: -8%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, rgba(16, 185, 129, 0.06) 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. EXPANSIVE MINIMAL HEADER
+   ══════════════════════════════════════════════════════════════════════════ */
+.headerWrapper {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.32rem 0.88rem;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  color: #047857;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.sparkleIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.mainTitle {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.titleHighlight {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #0F172A 0%, #059669 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.titleUnderline {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(90deg, #10B981, #059669, transparent);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.subtitleText {
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  color: #475569;
+  max-width: 680px;
+  font-weight: 450;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. MOBILE HORIZONTAL SWIPE HINT
+   ══════════════════════════════════════════════════════════════════════════ */
+.scrollHintBar {
+  display: none;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #047857;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: -10px;
+  animation: hintFloat 2.2s ease-in-out infinite;
+}
+
+.scrollHintIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+@keyframes hintFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. UNIFIED COMPARISON TABLE CARD & HORIZONTAL SCROLL CONTAINER
+   ══════════════════════════════════════════════════════════════════════════ */
+.tableScrollContainer {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 #F1F5F9;
+  padding-bottom: 2px;
+}
+
+.tableScrollContainer::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tableScrollContainer::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-radius: 9999px;
+}
+
+.tableScrollContainer::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.tableCard {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(226, 232, 240, 0.7);
+  overflow: hidden;
+}
+
+/* CSS Grid with Row-by-Row Synchronization */
+.tableGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+}
+
+/* ── Table Headers ── */
+.thCell {
+  height: 62px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #E2E8F0;
+  box-sizing: border-box;
+}
+
+.thArea {
+  color: #0F172A;
+  background: #F8FAFC;
+  border-right: 1px solid #E2E8F0;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  box-shadow: 4px 0 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.thBefore {
+  gap: 8px;
+  color: #DC2626;
+  background: #FFFBFB;
+  border-right: 1px solid #F1F5F9;
+}
+
+.headerDotBefore {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4444;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+}
+
+.thAfter {
+  gap: 8px;
+  color: #059669;
+  background: #ECFDF5;
+}
+
+.headerDotAfter {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+}
+
+/* ── Table Body Cells ── */
+.tdCell {
+  min-height: 80px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #F1F5F9;
+  box-sizing: border-box;
+  transition: background-color 200ms ease;
+}
+
+/* Alternating Row Backgrounds */
+.rowOdd {
+  background: #FFFFFF;
+}
+
+.rowEven {
+  background: #FAFBFC;
+}
+
+/* Column 1: Sticky Focus Area */
+.tdArea {
+  gap: 10px;
+  border-right: 1px solid #E2E8F0;
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  box-shadow: 4px 0 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.areaNum {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0F172A;
+  background: #F1F5F9;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #E2E8F0;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.areaText {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+/* Column 2: Before Cell */
+.tdBefore {
+  gap: 12px;
+  border-right: 1px solid #F1F5F9;
+}
+
+.crossBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FEF2F2;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #DC2626;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.beforeText {
+  font-size: 0.95rem;
+  color: #475569;
+  font-weight: 500;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+/* Column 3: After Cell */
+.tdAfter {
+  gap: 12px;
+}
+
+.checkBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ECFDF5;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.afterText {
+  font-size: 0.95rem;
+  color: #0F172A;
+  font-weight: 700;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+/* Remove bottom border on the last 3 cells (last row) */
+.tableGrid > .tdCell:nth-last-child(-n+3) {
+  border-bottom: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. MINIMAL ACTION BUTTON
+   ══════════════════════════════════════════════════════════════════════════ */
+.actionWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 9999px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(16, 185, 129, 0.2);
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  border-color: #10B981;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.3);
+}
+
+.btnArrow {
+  transition: transform 150ms ease;
+  flex-shrink: 0;
+}
+
+.ctaButton:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN: TABLET (769px – 1024px)
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .transformationSection {
+    padding: 80px 20px 90px;
+  }
+
+  .tableGrid {
+    grid-template-columns: 170px 1fr 1fr;
+  }
+
+  .thCell {
+    padding: 0 18px;
+  }
+
+  .tdCell {
+    padding: 14px 18px;
+    min-height: 76px;
+  }
+
+  .beforeText,
+  .afterText {
+    font-size: 0.90rem;
+    line-height: 1.45;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN: MOBILE (<= 768px)
+   Horizontal scrolling enabled with sticky left Focus Area column!
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .transformationSection {
+    padding: 56px 16px 64px;
+    display: block;
+  }
+
+  .container {
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .headerWrapper {
+    gap: 8px;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+    line-height: 1.25;
+  }
+
+  .subtitleText {
+    font-size: 0.86rem;
+    line-height: 1.48;
+  }
+
+  /* Reveal horizontal swipe indicator on mobile */
+  .scrollHintBar {
+    display: inline-flex;
+  }
+
+  /* Table width and columns for smooth horizontal swipe */
+  .tableCard {
+    min-width: 660px;
+    border-radius: 18px;
+  }
+
+  .tableGrid {
+    grid-template-columns: 150px 255px 255px;
+  }
+
+  .thCell {
+    height: 54px;
+    padding: 0 16px;
+    font-size: 0.74rem;
+  }
+
+  .tdCell {
+    min-height: 74px;
+    padding: 14px 16px;
+  }
+
+  .areaNum {
+    font-size: 0.70rem;
+    padding: 2px 6px;
+  }
+
+  .areaText {
+    font-size: 0.86rem;
+  }
+
+  .crossBadge,
+  .checkBadge {
+    width: 20px;
+    height: 20px;
+  }
+
+  .beforeText,
+  .afterText {
+    font-size: 0.84rem;
+    line-height: 1.46;
+  }
+
+  .actionWrapper {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 0.92rem;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .transformationSection {
+    padding: 48px 10px 56px;
+  }
+
+  .tableCard {
+    min-width: 570px;
+    border-radius: 16px;
+  }
+
+  .tableGrid {
+    grid-template-columns: 124px 223px 223px;
+  }
+
+  .thCell {
+    padding: 0 10px;
+    height: 50px;
+    font-size: 0.70rem;
+  }
+
+  .tdCell {
+    padding: 12px 10px;
+    min-height: 68px;
+  }
+
+  .areaNum {
+    font-size: 0.65rem;
+    padding: 2px 5px;
+  }
+
+  .areaText {
+    font-size: 0.80rem;
+  }
+
+  .beforeText,
+  .afterText {
+    font-size: 0.80rem;
+    line-height: 1.42;
+  }
+
+  .scrollHintBar {
+    font-size: 0.68rem;
+    padding: 5px 12px;
+  }
+
+  .ctaButton {
+    padding: 12px 16px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .transformationSection {
+    padding: 42px 8px 50px;
+  }
+
+  .tableCard {
+    min-width: 520px;
+  }
+
+  .tableGrid {
+    grid-template-columns: 110px 205px 205px;
+  }
+
+  .thCell {
+    padding: 0 8px;
+    font-size: 0.66rem;
+  }
+
+  .tdCell {
+    padding: 10px 8px;
+  }
+
+  .areaText {
+    font-size: 0.76rem;
+  }
+
+  .beforeText,
+  .afterText {
+    font-size: 0.76rem;
+  }
+}

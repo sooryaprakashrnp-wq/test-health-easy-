@@ -1,0 +1,10 @@
+{
+  "name": "healtheazy-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix HealthEazy-Webinar-Webinar run dev",
+    "build": "npm --prefix HealthEazy-Webinar-Webinar run build",
+    "start": "npm --prefix HealthEazy-Webinar-Webinar run start",
+    "lint": "npm --prefix HealthEazy-Webinar-Webinar run lint"
+  }
+}

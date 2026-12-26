@@ -1,0 +1,737 @@
+/* ============================================================
+   FAQ.module.css — Balanced, Minimalist Corporate 2-Column Layout
+   ============================================================ */
+
+/* ── Section Shell ── */
+.faqSection {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  padding: 6.5rem 1.5rem 7rem;
+  background: transparent;
+  overflow: visible; /* Allows left rail to stick cleanly to window scroll */
+  box-sizing: border-box;
+}
+
+/* ── Minimal Soft Ambient Glow (Neutral / Subtle Slate-Teal) ── */
+.ambientGlowLeft {
+  position: absolute;
+  top: 10%;
+  left: -8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.08) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientGlowRight {
+  position: absolute;
+  bottom: 10%;
+  right: -8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 2-Column Container ── */
+.faqContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: clamp(2.5rem, 4vw, 4.75rem);
+  align-items: start;
+}
+
+/* ══════════════════════════════════════════════════════════
+   1. LEFT COLUMN — Sticky Minimalist Header
+   ══════════════════════════════════════════════════════════ */
+.leftRail {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+  width: 100%;
+}
+
+.stickyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+/* Tagline Badge */
+.taglineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #334155;
+  letter-spacing: 0.02em;
+}
+
+.taglineDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
+}
+
+/* Main Title */
+.mainTitle {
+  font-size: clamp(2.2rem, 3.1vw, 3.1rem);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: #0f172a;
+  margin: 0;
+}
+
+.titleHighlight {
+  color: #064e3b;
+  position: relative;
+  display: inline-block;
+}
+
+.titleUnderline {
+  display: block;
+  width: 100%;
+  height: 3.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+  margin-top: 4px;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.7;
+  color: #64748b;
+  font-weight: 450;
+  margin: 0;
+}
+
+/* Direct Query Link Card */
+.directQueryLink {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  margin-top: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.directQueryLink:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px -2px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+.queryLinkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.queryLinkTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.queryLinkTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.queryLinkSub {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.queryArrow {
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.directQueryLink:hover .queryArrow {
+  transform: translate(2px, -2px);
+  color: #0f172a;
+}
+
+/* ══════════════════════════════════════════════════════════
+   2. RIGHT COLUMN — Accordion Dropdowns
+   ══════════════════════════════════════════════════════════ */
+.rightRail {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: 100%;
+}
+
+/* Accordion Card */
+.accordionCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.accordionCard:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 20px -3px rgba(15, 23, 42, 0.05);
+  transform: translateY(-1px);
+}
+
+.cardOpen {
+  border-color: #059669;
+  box-shadow: 0 8px 26px -4px rgba(5, 150, 105, 0.12), 0 2px 8px rgba(0, 0, 0, 0.02);
+  background: #ffffff;
+}
+
+/* Header */
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.25rem 1.45rem;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+}
+
+/* Index Serial Number */
+.indexNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-family: inherit;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s ease;
+}
+
+.cardOpen .indexNumber {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+}
+
+.headerTextGroup {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.questionText {
+  font-size: clamp(1.02rem, 1.2vw, 1.14rem);
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.cardOpen .questionText {
+  color: #0f172a;
+}
+
+/* Chevron Circle */
+.chevronWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.accordionHeader:hover .chevronWrapper {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+}
+
+/* Accordion Expandable Body */
+.accordionContentWrapper {
+  overflow: hidden;
+}
+
+.accordionBody {
+  padding: 0 1.45rem 1.45rem 3.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.answerText {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #475569;
+  font-weight: 450;
+  margin: 0;
+}
+
+/* Highlight Checklist */
+.pointsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+}
+
+.pointRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.checkCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.pointText {
+  font-size: 0.88rem;
+  font-weight: 520;
+  color: #1e293b;
+  line-height: 1.45;
+}
+
+/* Doctor Clinical Advisory Card */
+.doctorNoteCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: #f0fdf4;
+  border-left: 3.5px solid #10b981;
+  border-radius: 0 10px 10px 0;
+  padding: 0.8rem 1.1rem;
+}
+
+.doctorNoteHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #047857;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.doctorNoteIcon {
+  color: #059669;
+}
+
+.doctorNoteText {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #064e3b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. RESPONSIVE BREAKPOINTS
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .faqSection {
+    padding: 5rem 1.5rem 5.5rem;
+  }
+
+  .faqContainer {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  .leftRail {
+    position: static;
+    top: 0;
+    max-width: 720px;
+    width: 100%;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+  }
+
+  .subtitle {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    max-width: 620px;
+  }
+
+  .directQueryLink {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faqSection {
+    padding: 4rem 1.15rem 4.5rem;
+  }
+
+  .faqContainer {
+    gap: 2rem;
+  }
+
+  .stickyContent {
+    gap: 0.9rem;
+  }
+
+  .taglineBadge {
+    font-size: 0.70rem;
+    padding: 0.28rem 0.78rem;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.45rem, 5.2vw, 1.85rem);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+
+  .subtitle {
+    font-size: 0.86rem;
+    line-height: 1.52;
+  }
+
+  .directQueryLink {
+    max-width: 100%;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    margin-top: 0.2rem;
+  }
+
+  .queryLinkIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .queryLinkTitle {
+    font-size: 0.80rem;
+  }
+
+  .queryLinkSub {
+    font-size: 0.72rem;
+  }
+
+  .accordionList {
+    gap: 0.75rem;
+  }
+
+  .accordionCard {
+    border-radius: 14px;
+  }
+
+  .accordionHeader {
+    padding: 1rem 1.1rem;
+    gap: 0.75rem;
+  }
+
+  .headerLeft {
+    gap: 0.75rem;
+  }
+
+  .indexNumber {
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.76rem;
+    border-radius: 8px;
+    margin-top: 1px;
+  }
+
+  .questionText {
+    font-size: 0.96rem;
+    line-height: 1.36;
+  }
+
+  .chevronWrapper {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    margin-top: 1px;
+  }
+
+  .accordionBody {
+    padding: 0 1.1rem 1.15rem 1.1rem;
+    gap: 0.85rem;
+  }
+
+  .answerText {
+    font-size: 0.86rem;
+    line-height: 1.58;
+  }
+
+  .pointsContainer {
+    padding: 0.75rem 0.9rem;
+    gap: 0.45rem;
+    border-radius: 10px;
+  }
+
+  .pointRow {
+    gap: 0.5rem;
+  }
+
+  .checkCircle {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+  }
+
+  .pointText {
+    font-size: 0.80rem;
+    line-height: 1.4;
+  }
+
+  .doctorNoteCard {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0 9px 9px 0;
+  }
+
+  .doctorNoteHeader {
+    font-size: 0.68rem;
+  }
+
+  .doctorNoteText {
+    font-size: 0.80rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 480px) {
+  .faqSection {
+    padding: 3.25rem 0.85rem 3.5rem;
+  }
+
+  .faqContainer {
+    gap: 1.65rem;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.42rem, 5.2vw, 1.85rem);
+    line-height: 1.24;
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .directQueryLink {
+    padding: 0.68rem 0.85rem;
+  }
+
+  .accordionList {
+    gap: 0.65rem;
+  }
+
+  .accordionCard {
+    border-radius: 12px;
+  }
+
+  .accordionHeader {
+    padding: 0.9rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .headerLeft {
+    gap: 0.65rem;
+  }
+
+  .indexNumber {
+    min-width: 26px;
+    height: 26px;
+    font-size: 0.72rem;
+    border-radius: 7px;
+  }
+
+  .questionText {
+    font-size: 0.91rem;
+    line-height: 1.34;
+  }
+
+  .chevronWrapper {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+
+  .accordionBody {
+    padding: 0 0.9rem 1rem 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .answerText {
+    font-size: 0.82rem;
+    line-height: 1.52;
+  }
+
+  .pointsContainer {
+    padding: 0.65rem 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .pointText {
+    font-size: 0.76rem;
+    line-height: 1.36;
+  }
+
+  .doctorNoteCard {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .doctorNoteHeader {
+    font-size: 0.65rem;
+  }
+
+  .doctorNoteText {
+    font-size: 0.76rem;
+    line-height: 1.42;
+  }
+}
+
+/* ── Small Mobile Screens (<= 380px) ── */
+@media (max-width: 380px) {
+  .faqSection {
+    padding: 2.75rem 0.65rem 3rem;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+  }
+
+  .accordionHeader {
+    padding: 0.75rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .headerLeft {
+    gap: 0.5rem;
+  }
+
+  .indexNumber {
+    min-width: 24px;
+    height: 24px;
+    font-size: 0.68rem;
+    border-radius: 6px;
+  }
+
+  .questionText {
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+
+  .chevronWrapper {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+  }
+
+  .accordionBody {
+    padding: 0 0.75rem 0.85rem 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .answerText {
+    font-size: 0.78rem;
+    line-height: 1.48;
+  }
+
+  .pointText {
+    font-size: 0.74rem;
+  }
+
+  .doctorNoteText {
+    font-size: 0.74rem;
+  }
+}

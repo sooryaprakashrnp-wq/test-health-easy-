@@ -1,0 +1,177 @@
+/* ==========================================================================
+   HEALTHEAZY DIABETES MASTERCLASS — BRAND NEW TEAL DESIGN SYSTEM
+   Built from scratch around .hero-band--teal deep ocean-teal palette
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* HealthEazy Premium Mint Green & Medical Teal Palette */
+  --bg-deep: #061b33;
+  --teal-950: #082852;
+  --teal-900: #0a3f91;
+  --teal-800: #133d96;
+  --teal-700: #1546a8;
+  --teal-600: #1e40af;
+  --teal-500: #1d4ed8;
+  --teal-400: #2563eb;
+  --teal-200: #bfdbfe;
+  --teal-100: #cfe2fc;
+  --teal-50: #e8f0fa;
+
+  /* Surfaces */
+  --bg-page: #e8f0fa;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #e8f0fa;
+
+  /* Text Colors */
+  --text-primary: #142D3E;
+  --text-secondary: #2c4a58;
+  --text-muted: #52707e;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: rgba(239, 246, 255, 0.9);
+
+  /* High-Contrast Emerald Green Accent (CTAs) */
+  --accent-coral: #1546a8;
+  --accent-coral-hover: #0f347d;
+  --accent-coral-soft: rgba(29, 78, 216, 0.14);
+  --accent-mint: #1d4ed8;
+  --accent-gold: #f4c15d;
+
+  /* Borders */
+  --border-subtle: #cde0f5;
+  --border-medium: #a4c6eb;
+  --border-glass: rgba(255, 255, 255, 0.22);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(20, 45, 62, 0.06);
+  --shadow-md: 0 10px 28px -6px rgba(10, 63, 145, 0.14);
+  --shadow-lg: 0 22px 48px -12px rgba(20, 45, 62, 0.18);
+  --shadow-cta: 0 12px 28px -8px rgba(21, 70, 168, 0.45);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-tamil: var(--font-meera-inimai), "Meera Inimai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-outfit), var(--font-sans);
+
+  /* Layout */
+  --container-max: 1240px;
+  --sticky-bar-h: 74px;
+}
+
+/* Soft medical teal & emerald gradient band matching the hero */
+.hero-band--teal {
+  background-color: #072247;
+  background-image:
+    radial-gradient(at 18% 22%, rgba(29, 78, 216, 0.36) 0px, transparent 52%),
+    radial-gradient(at 80% 68%, rgba(10, 63, 145, 0.72) 0px, transparent 55%),
+    radial-gradient(at 52% 38%, rgba(11, 74, 67, 0.85) 0px, transparent 62%),
+    radial-gradient(at 10% 88%, rgba(19, 61, 150, 0.42) 0px, transparent 54%),
+    radial-gradient(at 92% 12%, rgba(14, 74, 68, 0.9) 0px, transparent 56%);
+}
+
+html {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Tamil Typography Overrides */
+html[lang="ta"],
+html[data-lang="ta"],
+[data-lang="ta"],
+.lang-ta {
+  --font-sans: var(--font-tamil);
+  --font-heading: var(--font-tamil);
+  --font-outfit: var(--font-tamil);
+  font-family: var(--font-tamil);
+}
+
+html[lang="ta"] body,
+html[data-lang="ta"] body {
+  font-family: var(--font-tamil);
+  line-height: 1.65;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="ta"] h4,
+html[data-lang="ta"] h1,
+html[data-lang="ta"] h2,
+html[data-lang="ta"] h3,
+html[data-lang="ta"] h4 {
+  font-family: var(--font-tamil);
+  letter-spacing: normal;
+  line-height: 1.38;
+}
+
+html[lang="ta"] button,
+html[lang="ta"] input,
+html[lang="ta"] select,
+html[lang="ta"] textarea {
+  font-family: var(--font-tamil);
+}
+
+/* Utility focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-mint);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,554 @@
+/* ==========================================================================
+   ATTACHED INTERACTIVE STICKY MASTERCLASS CTA — WITH EXTENDED RED BOTTOM
+   ========================================================================== */
+
+.stickyWrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  font-family: inherit;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* Hide floating card on page when mobile side menu or modal is open */
+:global(html[data-mobile-menu="open"]) .stickyWrapper,
+:global(html[data-modal-open="true"]) .stickyWrapper {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(24px) !important;
+}
+
+/* ─────────────────────────────────────────────────────────
+   1. MAIN ATTACHED CARD (Unified Pill with Extended Bottom)
+   ───────────────────────────────────────────────────────── */
+
+.attachedPillCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 17, 23, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 36px -4px rgba(0, 0, 0, 0.55),
+    0 0 24px -2px rgba(16, 185, 129, 0.22),
+    0 6px 20px -2px rgba(220, 38, 38, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
+  user-select: none;
+}
+
+.attachedPillCard:hover {
+  background: rgba(15, 23, 42, 0.98);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    0 20px 44px -4px rgba(0, 0, 0, 0.7),
+    0 0 32px -2px rgba(16, 185, 129, 0.35),
+    0 8px 24px rgba(220, 38, 38, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* ─────────────────────────────────────────────────────────
+   2. MAIN UPPER BAR (Avatar + Copy + Action Button)
+   ───────────────────────────────────────────────────────── */
+
+.mainBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 7px 10px;
+  overflow: visible;
+}
+
+/* Ambient emerald glow effect inside pill */
+.pillGlow {
+  position: absolute;
+  top: -12px;
+  left: 35px;
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 3D EMBOSSED DOCTOR CUTOUT (Prominent Pop-Out & Fade) */
+.embossAvatarContainer {
+  position: relative;
+  width: 52px;
+  height: 56px;
+  flex-shrink: 0;
+  margin-top: -20px;
+  /* Pops out cleanly over top edge */
+  margin-bottom: -4px;
+  margin-left: 2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Embossed Doctor cutout with bottom fade mask */
+.doctorCutoutImg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 72px;
+  object-fit: contain;
+  object-position: top center;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.attachedPillCard:hover .doctorCutoutImg {
+  transform: translateX(-50%) translateY(-3px) scale(1.07);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.75));
+}
+
+/* ─────────────────────────────────────────────────────────
+   3. TEXT & PRICE META GROUP
+   ───────────────────────────────────────────────────────── */
+
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mainTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.priceSubtitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.priceCurrent {
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+.priceOriginal {
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+  font-size: 0.78rem;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 1.5px;
+}
+
+.priceNote {
+  color: rgba(251, 191, 36, 0.85);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────
+   4. INTERACTIVE ACTION BUTTON
+   ───────────────────────────────────────────────────────── */
+
+.actionBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45);
+  transition: all 0.25s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.attachedPillCard:hover .actionBtn {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.65);
+  transform: scale(1.04);
+}
+
+.actionBtn:active {
+  transform: scale(0.96);
+}
+
+/* Dynamic shimmer over action button */
+.shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+  transform: skewX(-20deg);
+  animation: sweepLight 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes sweepLight {
+  0% {
+    left: -100%;
+  }
+
+  35% {
+    left: 140%;
+  }
+
+  100% {
+    left: 140%;
+  }
+}
+
+.arrowIcon {
+  transition: transform 0.2s ease;
+}
+
+.attachedPillCard:hover .arrowIcon {
+  transform: translateX(3px);
+}
+
+/* ─────────────────────────────────────────────────────────
+   5. EXTENDED BOTTOM BAR: ATTACHED RED URGENCY SHELF
+   ───────────────────────────────────────────────────────── */
+
+.extendedBottomBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 14px 5px 14px;
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 35%, #ef4444 50%, #dc2626 65%, #991b1b 100%);
+  background-size: 200% 100%;
+  animation: redShimmer 4s ease-in-out infinite;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom-left-radius: 23px;
+  border-bottom-right-radius: 23px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+@keyframes redShimmer {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.attachedPillCard:hover .extendedBottomBar {
+  background: linear-gradient(90deg, #b91c1c 0%, #ef4444 35%, #f87171 50%, #ef4444 65%, #b91c1c 100%);
+  background-size: 200% 100%;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.seatsPulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85);
+  animation: livePulseWhite 1.6s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes livePulseWhite {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.flameIcon {
+  color: #fef08a;
+  fill: #fef08a;
+  flex-shrink: 0;
+  animation: flameFlicker 2s infinite ease-in-out;
+}
+
+@keyframes flameFlicker {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+
+  50% {
+    transform: scale(1.15) rotate(3deg);
+  }
+}
+
+.extendedBottomText {
+  color: #ffffff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─────────────────────────────────────────────────────────
+   EXTRA LARGE SCREENS (>= 1400px)
+   ───────────────────────────────────────────────────────── */
+
+@media (min-width: 1400px) {
+  .stickyWrapper {
+    bottom: 32px;
+    right: 32px;
+  }
+
+  .attachedPillCard {
+    border-radius: 26px;
+  }
+
+  .mainBar {
+    gap: 16px;
+    padding: 10px 16px 8px 12px;
+  }
+
+  .embossAvatarContainer {
+    width: 58px;
+    height: 62px;
+    margin-top: -22px;
+  }
+
+  .doctorCutoutImg {
+    width: 65px;
+    height: 80px;
+  }
+
+  .mainTitle {
+    font-size: 1.06rem;
+  }
+
+  .priceSubtitle {
+    font-size: 0.88rem;
+  }
+
+  .actionBtn {
+    padding: 10px 18px;
+    font-size: 0.92rem;
+  }
+
+  .extendedBottomBar {
+    padding: 4.5px 16px 5.5px 16px;
+    font-size: 0.78rem;
+    gap: 7px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   MOBILE SCREENS (<= 640px)
+   ───────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .stickyWrapper {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    justify-content: center;
+  }
+
+  .attachedPillCard {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 20px;
+    background: #0f172a;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mainBar {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 10px 6px 8px;
+    gap: 8px;
+  }
+
+  .embossAvatarContainer {
+    width: 42px;
+    height: 46px;
+    margin-top: -16px;
+  }
+
+  .doctorCutoutImg {
+    width: 46px;
+    height: 58px;
+  }
+
+  .mainTitle {
+    font-size: 0.85rem;
+  }
+
+  .priceSubtitle {
+    font-size: 0.74rem;
+  }
+
+  .actionBtn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .extendedBottomBar {
+    padding: 3px 10px 3.5px 10px;
+    font-size: 0.7rem;
+    gap: 5px;
+    border-bottom-left-radius: 19px;
+    border-bottom-right-radius: 19px;
+  }
+}
+
+/* ── Small Mobile Screens (<= 380px) ── */
+@media (max-width: 380px) {
+  .stickyWrapper {
+    bottom: 8px;
+    right: 8px;
+    left: 8px;
+  }
+
+  .attachedPillCard {
+    max-width: 100%;
+    border-radius: 18px;
+  }
+
+  .mainBar {
+    padding: 5px 8px 5px 6px;
+    gap: 6px;
+  }
+
+  .embossAvatarContainer {
+    width: 36px;
+    height: 40px;
+    margin-top: -14px;
+    margin-left: 0;
+  }
+
+  .doctorCutoutImg {
+    width: 40px;
+    height: 50px;
+  }
+
+  .mainTitle {
+    font-size: 0.78rem;
+  }
+
+  .priceSubtitle {
+    font-size: 0.68rem;
+    gap: 3px;
+  }
+
+  .priceCurrent {
+    font-size: 0.82rem;
+  }
+
+  .actionBtn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .extendedBottomBar {
+    padding: 2.5px 8px 3px 8px;
+    font-size: 0.64rem;
+    gap: 4px;
+    border-bottom-left-radius: 17px;
+    border-bottom-right-radius: 17px;
+  }
+}
+
+/* ── Ultra-small Mobile Screens (<= 330px) ── */
+@media (max-width: 330px) {
+  .stickyWrapper {
+    bottom: 6px;
+    right: 5px;
+    left: 5px;
+  }
+
+  .mainBar {
+    padding: 4px 6px 4px 4px;
+    gap: 4px;
+  }
+
+  .embossAvatarContainer {
+    width: 32px;
+    height: 36px;
+    margin-top: -12px;
+  }
+
+  .doctorCutoutImg {
+    width: 36px;
+    height: 44px;
+  }
+
+  .mainTitle {
+    font-size: 0.72rem;
+  }
+
+  .priceSubtitle {
+    font-size: 0.64rem;
+  }
+
+  .actionBtn {
+    padding: 5px 8px;
+    font-size: 0.68rem;
+  }
+}

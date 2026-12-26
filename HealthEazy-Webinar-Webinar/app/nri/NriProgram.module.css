@@ -1,0 +1,888 @@
+/* ==========================================================================
+   Metabolism.module.css — Clean Dedicated "Rewire Your Metabolism" Layout
+   HealthEazy Design System: Crisp White / Slate / Emerald / Conversion Red
+   ========================================================================== */
+
+.pageShell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(
+    ellipse 110% 75% at 50% 0%,
+    #ffffff 0%,
+    #f8fafc 58%,
+    #f1f5f9 100%
+  );
+  color: #0f172a;
+  overflow-x: clip;
+}
+
+/* ── Ambient Orbs ── */
+.ambientOrbLeft,
+.ambientOrbRight {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientOrbLeft {
+  width: 560px;
+  height: 560px;
+  top: -120px;
+  left: -120px;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.14) 0%,
+    transparent 70%
+  );
+  filter: blur(75px);
+}
+
+.ambientOrbRight {
+  width: 600px;
+  height: 600px;
+  bottom: -140px;
+  right: -120px;
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.12) 0%,
+    transparent 70%
+  );
+  filter: blur(80px);
+}
+
+/* ── Minimal Top Header ── */
+.topHeader {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  padding: 1.1rem 1.75rem 0.5rem;
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logoLink:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.brandWordLogo {
+  height: 46px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
+}
+
+.langToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+}
+
+.langToggleBtn:hover {
+  background: #ffffff;
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #047857;
+}
+
+.langIcon {
+  color: #475569;
+}
+
+/* ── Main Centered Content ── */
+.mainContent {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.75rem 2.75rem;
+}
+
+.heroSection {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+}
+
+/* ── Left Column ── */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 620px;
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  color: #047857;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  margin-bottom: 1.15rem;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulseDot 1.9s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.badgeIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.headline {
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(2.25rem, 4.3vw, 3.65rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin: 0 0 1.1rem 0;
+}
+
+.headlineHighlight {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #064e3b 0%, #059669 52%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.headlineUnderline {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981 0%, #059669 65%, transparent 100%);
+}
+
+.subtitle {
+  font-size: clamp(0.98rem, 1.18vw, 1.12rem);
+  line-height: 1.62;
+  color: #475569;
+  margin: 0 0 1.4rem 0;
+  max-width: 550px;
+  font-weight: 450;
+}
+
+/* ── 3 Clean Highlights ── */
+.highlightsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  margin: 0 0 1.75rem 0;
+  padding: 0;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.checkWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  flex-shrink: 0;
+}
+
+.checkIcon {
+  color: #059669;
+}
+
+.highlightText {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+/* ── CTA Group ── */
+.ctaGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.registerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2.15rem;
+  min-height: 54px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  box-shadow:
+    0 12px 26px -6px rgba(220, 38, 38, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.registerBtn:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+  box-shadow:
+    0 16px 32px -6px rgba(220, 38, 38, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+}
+
+.registerBtn:focus-visible,
+.langToggleBtn:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 3px;
+}
+
+.btnArrowWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.registerBtn:hover .btnArrowWrap {
+  transform: translateX(3px);
+}
+
+.sessionScheduleCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  box-shadow:
+    0 16px 36px -10px rgba(15, 23, 42, 0.14),
+    0 4px 12px -4px rgba(5, 150, 105, 0.08);
+}
+
+.scheduleUpper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.sessionCardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.iconChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.dateItem {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.sessionCardTimeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.timeHighlightGroup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.timeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.42rem 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(5, 150, 105, 0.28);
+  box-shadow: 0 2px 6px -2px rgba(5, 150, 105, 0.14);
+}
+
+.timeValue {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tzTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.42rem;
+  border-radius: 9999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.countdownHub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
+  padding: 0.75rem 1.1rem;
+  background: #0f172a;
+  border-top: 1px solid rgba(16, 185, 129, 0.25);
+  color: #ffffff;
+}
+
+.countdownHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.countdownPulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.22);
+  flex-shrink: 0;
+}
+
+.countdownLabel {
+  font-size: 0.74rem;
+  font-weight: 750;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timerDigitsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.digitUnitPill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+  gap: 0.12rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.34rem 0.48rem;
+  border-radius: 8px;
+}
+
+.digitVal {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.digitValSeconds {
+  color: #fde047;
+}
+
+.digitLabel {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.digitDivider {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.reassuranceLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.shieldIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+/* ── Right Column: Dr. Praveen Raj Showcase ── */
+.rightColumn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.portraitStage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.portraitAura {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.2) 0%,
+    rgba(5, 150, 105, 0.06) 55%,
+    transparent 76%
+  );
+  filter: blur(34px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floatingRatingPill {
+  position: absolute;
+  top: 48%;
+  left: -14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.starIcon {
+  color: #f59e0b;
+  fill: #f59e0b;
+}
+
+.pillDivider {
+  color: #cbd5e1;
+}
+
+.pillHighlight {
+  color: #047857;
+}
+
+.doctorImage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.14));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.doctorCard {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 380px;
+  margin-top: -28px;
+  padding: 0.95rem 1.2rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.doctorNameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.doctorName {
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.22rem;
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.verifiedTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #047857;
+  font-size: 0.7rem;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+
+.doctorCredentials {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #047857;
+  margin: 0;
+}
+
+.doctorRole {
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: #475569;
+  margin: 0;
+  line-height: 1.38;
+}
+
+/* ── Minimal Footer ── */
+.minimalFooter {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.95rem 1.75rem;
+}
+
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.copyright {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.footerHomeLink {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #047857;
+  transition: color 0.2s ease;
+}
+
+.footerHomeLink:hover {
+  color: #064e3b;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .leftColumn {
+    max-width: 640px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .highlightsList {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ctaGroup {
+    align-items: center;
+  }
+
+  .sessionScheduleCard {
+    align-items: center;
+  }
+
+  .sessionCardTop,
+  .sessionCardTimeRow {
+    justify-content: center;
+  }
+
+  .floatingRatingPill {
+    left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .topHeader {
+    padding: 0.85rem 1rem 0.25rem;
+  }
+
+  .brandWordLogo {
+    height: 36px;
+    max-width: 155px;
+  }
+
+  .mainContent {
+    padding: 1rem 1rem 2rem;
+  }
+
+  .heroGrid {
+    gap: 1.5rem;
+  }
+
+  .badgePill {
+    font-size: 0.7rem;
+    padding: 0.34rem 0.75rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .headline {
+    font-size: clamp(1.85rem, 7.6vw, 2.4rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    line-height: 1.52;
+    margin-bottom: 1rem;
+  }
+
+  .highlightsList {
+    gap: 0.55rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .highlightText {
+    font-size: 0.84rem;
+  }
+
+  .registerBtn {
+    width: 100%;
+    max-width: 340px;
+    padding: 0.88rem 1.5rem;
+    min-height: 50px;
+    font-size: 0.96rem;
+  }
+
+  .sessionScheduleCard {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .scheduleUpper {
+    padding: 0.72rem 0.85rem;
+  }
+
+  .dateItem {
+    font-size: 0.85rem;
+  }
+
+  .timeValue {
+    font-size: 0.78rem;
+  }
+
+  .countdownHub {
+    width: 100%;
+    justify-content: center;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .digitUnitPill {
+    min-width: 38px;
+    padding: 0.28rem 0.38rem;
+  }
+
+  .digitVal {
+    font-size: 1rem;
+  }
+
+  .reassuranceLine {
+    font-size: 0.74rem;
+  }
+
+  .portraitStage {
+    max-width: 320px;
+  }
+
+  .portraitAura {
+    width: 240px;
+    height: 250px;
+  }
+
+  .doctorImage {
+    max-width: 255px;
+  }
+
+  .floatingRatingPill {
+    top: 44%;
+    left: 2px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .doctorCard {
+    margin-top: -22px;
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+  }
+
+  .doctorName {
+    font-size: 1.06rem;
+  }
+
+  .doctorCredentials {
+    font-size: 0.72rem;
+  }
+
+  .doctorRole {
+    font-size: 0.76rem;
+  }
+
+  .minimalFooter {
+    padding: 0.85rem 1rem;
+  }
+
+  .footerInner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .ambientOrbLeft,
+  .ambientOrbRight {
+    display: none;
+  }
+
+  .doctorImage {
+    max-width: 225px;
+  }
+
+  .floatingRatingPill {
+    font-size: 0.63rem;
+    padding: 0.26rem 0.55rem;
+  }
+}

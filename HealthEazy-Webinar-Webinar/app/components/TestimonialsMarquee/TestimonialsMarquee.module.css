@@ -1,0 +1,211 @@
+/* TestimonialsMarquee.module.css */
+
+.section {
+  width: 100vw;
+  max-width: 100%;
+  padding: 6rem 0;
+  background-color: #ffffff;
+  overflow: hidden; /* Hide horizontal scroll */
+  display: flex;
+  flex-direction: column;
+  gap: 3rem; /* Space between rows */
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 0 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+/* --- Marquee Container & Track --- */
+.marqueeContainer {
+  display: flex;
+  width: max-content;
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 2rem;
+  padding-left: 2rem; /* Spacing between loop */
+  animation: scrollX 30s linear infinite;
+  will-change: transform;
+}
+
+/* Reverse Direction for second row */
+.marqueeTrack.reverse {
+  animation: scrollXReverse 35s linear infinite;
+}
+
+/* Pause Animation on Hover or Active Play */
+.marqueeContainer:hover .marqueeTrack,
+.marqueeTrack.paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes scrollX {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes scrollXReverse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+/* --- Card Styles (Video & Audio) --- */
+.card {
+  position: relative;
+  width: 300px;
+  height: 450px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f8fafc;
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 45px -15px rgba(16, 185, 129, 0.2);
+}
+
+/* Video specific */
+.videoWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Audio specific */
+.audioContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+  z-index: 2;
+}
+
+.playBtn {
+  width: 70px;
+  height: 70px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.5);
+  margin-bottom: 2rem;
+  transition: transform 0.2s ease;
+}
+
+.playBtn:hover {
+  transform: scale(1.1);
+}
+
+.waveGraphic {
+  width: 100%;
+  height: 40px;
+  background: repeating-linear-gradient(90deg, #cbd5e1, #cbd5e1 4px, transparent 4px, transparent 8px);
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.waveGraphic.playing {
+  background: repeating-linear-gradient(90deg, #10b981, #10b981 4px, transparent 4px, transparent 8px);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* --- User Profile Overlay (Common for both) --- */
+.userInfo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 1.5rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.audioCard .userInfo {
+  background: none;
+  border-top: 1px solid #f1f5f9;
+  padding: 1.5rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #10b981;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border: 2px solid white;
+}
+
+.audioCard .avatar {
+  border: none;
+}
+
+.textData h4 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.textData p {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 0.85rem;
+}
+
+.audioCard .textData h4 { color: #0f172a; }
+.audioCard .textData p { color: #64748b; }
+
+/* Responsive Settings */
+@media (max-width: 768px) {
+  .title { font-size: 2.25rem; }
+  .card { width: 260px; height: 380px; }
+}

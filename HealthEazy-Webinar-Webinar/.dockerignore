@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vscode
+.idea
+*.md
+.agents
+Cortex*
+Dockerfile*
+.dockerignore

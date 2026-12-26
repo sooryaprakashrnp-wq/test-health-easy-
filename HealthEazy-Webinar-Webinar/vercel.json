@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/send-morning-expert-session?type=6pm&send=true",
+      "schedule": "30 12 * * *"
+    }
+  ]
+}

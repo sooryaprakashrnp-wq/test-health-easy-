@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   HEALTHEAZY MODERN SLEEK NAVBAR & SIDE DRAWER STYLES
+   - Zero purple color scheme (Clean Slate / White Glass / Emerald / Red)
+   - Ultra-compact responsive mobile navbar sizing
+   - Smooth Right-Side Slide-out Navigation Drawer
+   - Seamless Tablet and Mobile touch ergonomics
+   ========================================================================== */
+
+/* Outer Fixed Container: Spans top of viewport */
+.navContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100vw;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 1.1rem 2.25rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.headerScrolled {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   LEFT SECTION: BRAND LOGO (Clean Pure Image — No Pill Background)
+   ========================================================================== */
+.logoWrapper {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1002;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.logoLink:hover {
+  transform: translateY(-1px);
+  opacity: 0.88;
+}
+
+.brandWordLogo {
+  height: 52px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
+  /* Renders crisp dark brand color on light background */
+  transition: all 0.25s ease;
+}
+
+.brandWordLogoDrawer {
+  height: 46px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
+}
+
+.logoText {
+  font-family: var(--font-heading, "Outfit", sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  /* Clean Deep Slate - Zero Purple */
+  display: flex;
+  align-items: center;
+}
+
+.logoDot {
+  color: #ef4444;
+  /* High-Energy Red Dot */
+  font-size: 1.6rem;
+  line-height: 0.5;
+  margin-left: 1px;
+  display: inline-block;
+  animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+  }
+}
+
+/* ==========================================================================
+   RIGHT SECTION: DESKTOP FLOATING ISLAND NAV
+   ========================================================================== */
+.rightSectionWrapper {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 1002;
+  will-change: transform, opacity;
+}
+
+/* Desktop Island Pill */
+.navIsland {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.4rem 0.3rem 1.15rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 25px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navIsland.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Nav Links List */
+.navLinksList {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  /* Slate 600 */
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: color 0.2s ease;
+  z-index: 2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navLink:hover,
+.navLink.active {
+  color: #0f172a;
+  /* Slate 900 */
+}
+
+/* Clean Animated Hover Pill */
+.cleanHoverPill {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 9999px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Language Selector Dropdown (Desktop) */
+.langSelectorWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+}
+
+.langToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #1e293b;
+  font-size: 0.825rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.langToggleBtn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.2);
+  transform: translateY(-1px);
+}
+
+.langGlobeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.langChevron {
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.langChevron.open {
+  transform: rotate(180deg);
+}
+
+.langDropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 140px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 0.35rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.langDropdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.langDropdownItem:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.langDropdownItem.active {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.activeCheckIcon {
+  color: #059669;
+  /* Emerald 600 */
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop CTA Button */
+.navCtaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.6rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navCtaButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+}
+
+.ctaIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.navCtaButton:hover .ctaIcon {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   MOBILE & TABLET HEADER CONTROLS (Compact & Sleek)
+   ========================================================================== */
+.mobileActionsGroup {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+/* Quick Mobile Language Pill (Comfortably Sized & Readable) */
+.mobileQuickLangBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  height: 38px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.mobileQuickLangBtn:hover {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+.mobileQuickLangBtn:active {
+  transform: scale(0.96);
+  background: #f1f5f9;
+}
+
+.mobileGlobeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.mobileLangText {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Mobile Menu Toggle Hamburger */
+.mobileMenuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobileMenuToggle:hover,
+.mobileMenuToggle:active {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.2);
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SLIDE-OUT SIDE MENU DRAWER (RIGHT PANEL)
+   ========================================================================== */
+
+/* Dark Backdrop Overlay */
+.sideMenuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1005;
+  pointer-events: auto;
+}
+
+/* Side Drawer Panel */
+.sideDrawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(380px, 86vw);
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #ffffff;
+  border-left: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: -10px 0 40px rgba(15, 23, 42, 0.18);
+  z-index: 1006;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 1. Drawer Header */
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.drawerBrand {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.drawerCloseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawerCloseBtn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+  transform: rotate(90deg);
+}
+
+/* 2. Scrollable Body */
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+
+/* Navigation Links in Drawer */
+.drawerNav {
+  width: 100%;
+}
+
+.drawerLinksList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.drawerNavLink {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+  border-radius: 14px;
+  background: transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+}
+
+.drawerNavLink:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+  transform: translateX(4px);
+}
+
+.drawerNavIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.drawerNavLink:hover .drawerNavIcon {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.drawerNavText {
+  flex: 1;
+}
+
+.drawerNavChevron {
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.drawerNavLink:hover .drawerNavChevron {
+  color: #0f172a;
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   DRAWER FLOATING-STYLE MASTERCLASS CTA (IDENTICAL UI/UX)
+   ========================================================================== */
+
+.drawerMasterclassCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 17, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  box-shadow:
+    0 16px 36px -4px rgba(0, 0, 0, 0.5),
+    0 0 24px -2px rgba(16, 185, 129, 0.22),
+    0 6px 20px -2px rgba(220, 38, 38, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  cursor: pointer;
+  margin: 0;
+  overflow: visible;
+  user-select: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawerMasterclassCard:hover {
+  background: rgba(15, 23, 42, 0.98);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    0 20px 44px -4px rgba(0, 0, 0, 0.65),
+    0 0 32px -2px rgba(16, 185, 129, 0.35),
+    0 8px 24px rgba(220, 38, 38, 0.35);
+  transform: translateY(-2px);
+}
+
+.drawerMasterclassCard:active {
+  transform: scale(0.98);
+}
+
+.drawerMcMainBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 6px 6px;
+  overflow: visible;
+}
+
+.drawerMcPillGlow {
+  position: absolute;
+  top: -10px;
+  left: 25px;
+  width: 55px;
+  height: 55px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.drawerMcAvatarContainer {
+  position: relative;
+  width: 44px;
+  height: 48px;
+  flex-shrink: 0;
+  margin-top: -16px;
+  margin-bottom: -3px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.drawerMcDoctorImg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 62px;
+  object-fit: contain;
+  object-position: top center;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+  transition: transform 0.25s ease;
+  z-index: 2;
+}
+
+.drawerMasterclassCard:hover .drawerMcDoctorImg {
+  transform: translateX(-50%) translateY(-2px) scale(1.06);
+}
+
+.drawerMcInfoGroup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.drawerMcTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.drawerMcPrice {
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.drawerMcActionBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s ease;
+}
+
+.drawerMasterclassCard:hover .drawerMcActionBtn {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+}
+
+.drawerMcArrow {
+  transition: transform 0.2s ease;
+}
+
+.drawerMasterclassCard:hover .drawerMcArrow {
+  transform: translateX(3px);
+}
+
+.drawerMcShimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 100%);
+  transform: skewX(-20deg);
+  animation: drawerShimmerSweep 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes drawerShimmerSweep {
+  0% {
+    left: -100%;
+  }
+
+  35% {
+    left: 160%;
+  }
+
+  100% {
+    left: 160%;
+  }
+}
+
+.drawerMcBottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3.5px 10px 4px;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.95) 0%, rgba(185, 28, 28, 0.95) 100%);
+  border-bottom-left-radius: 19px;
+  border-bottom-right-radius: 19px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.drawerMcPulseDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+  animation: pulseWhiteDot 1.5s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulseWhiteDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+  }
+
+  70% {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.drawerMcFlameIcon {
+  color: #fef08a;
+  flex-shrink: 0;
+}
+
+.drawerMcBottomText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drawerSupportArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.drawerCardBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.livePulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulseLive 1.6s infinite;
+}
+
+@keyframes pulseLive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.drawerCardHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.drawerCardDesc {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.drawerWhatsAppLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.825rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.drawerWhatsAppLink:hover {
+  background: #d1fae5;
+  transform: translateY(-1px);
+}
+
+/* 3. Sticky Action Footer */
+.drawerFooter {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.drawerCtaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.drawerCtaBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.drawerBadgeNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.775rem;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS & MOBILE COMPACT SIZING
+   ========================================================================== */
+
+/* Tablet View: Switch to Hamburger */
+@media (max-width: 960px) {
+  .navContainer {
+    padding: 0.85rem 1.5rem;
+  }
+
+  .brandWordLogo {
+    height: 45px;
+    max-width: 185px;
+  }
+
+  /* Hide Desktop Links Island */
+  .navIsland {
+    display: none;
+  }
+
+  /* Show Mobile/Tablet Actions Group */
+  .mobileActionsGroup {
+    display: flex;
+  }
+}
+
+/* Mobile View: Compact Navbar Size */
+@media (max-width: 640px) {
+  .navContainer {
+    padding: 0.55rem 0.9rem;
+    /* Sleek and compact */
+  }
+
+  .headerScrolled {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .brandWordLogo {
+    height: 38px;
+    max-width: 160px;
+  }
+
+  .brandWordLogoDrawer {
+    height: 38px;
+    max-width: 160px;
+  }
+
+  .mobileQuickLangBtn {
+    padding: 0.38rem 0.75rem;
+    height: 37px;
+    font-size: 0.825rem;
+  }
+
+  .mobileLangText {
+    font-size: 0.825rem;
+  }
+
+  .mobileMenuToggle {
+    width: 37px;
+    height: 37px;
+  }
+
+  /* Mobile Side Drawer Full Coverage / Fluid Width */
+  .sideDrawer {
+    width: min(340px, 88vw);
+  }
+
+  .drawerHeader,
+  .drawerBody,
+  .drawerFooter {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}
+
+/* Ultra-compact for Small Devices (<380px) */
+@media (max-width: 380px) {
+  .navContainer {
+    padding: 0.4rem 0.65rem;
+  }
+
+  .brandWordLogo {
+    height: 30px;
+    max-width: 125px;
+  }
+
+  .brandWordLogoDrawer {
+    height: 30px;
+    max-width: 125px;
+  }
+
+  .mobileQuickLangBtn {
+    padding: 0.3rem 0.55rem;
+    height: 33px;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+  }
+
+  .mobileLangText {
+    font-size: 0.78rem;
+  }
+
+  .mobileMenuToggle {
+    width: 33px;
+    height: 33px;
+  }
+
+  .sideDrawer {
+    width: 100vw;
+  }
+
+  .drawerHeader,
+  .drawerBody,
+  .drawerFooter {
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .drawerMasterclassCard {
+    border-radius: 16px;
+  }
+
+  .drawerMcAvatarContainer {
+    width: 38px;
+    height: 42px;
+    margin-top: -12px;
+  }
+
+  .drawerMcDoctorImg {
+    width: 42px;
+    height: 52px;
+  }
+
+  .drawerMcTitle {
+    font-size: 0.78rem;
+  }
+
+  .drawerMcActionBtn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 330px) {
+  .navContainer {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .brandWordLogo {
+    height: 26px;
+    max-width: 110px;
+  }
+
+  .mobileQuickLangBtn {
+    padding: 0.25rem 0.45rem;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+  .mobileMenuToggle {
+    width: 30px;
+    height: 30px;
+  }
+}

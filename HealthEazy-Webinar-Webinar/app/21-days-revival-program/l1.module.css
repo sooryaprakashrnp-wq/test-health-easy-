@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   L1 CHECKOUT — 21 DAYS REMISSION PROGRAM
+   Fully Responsive & Mobile-Optimized Design System:
+   - Default: Pure Crisp Light Background (#F8FAFC)
+   - Success: Clean, Vibrant Full-Screen Emerald Green (#10B981 -> #059669)
+   - Failed / Cancelled: Clean, Vibrant Full-Screen Crimson Red (#EF4444 -> #DC2626)
+   - Fluid typography, iOS-safe input heights/fonts, Safe area insets
+   ========================================================================== */
+
+.pageContainer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(2rem, 5vw, 4rem) clamp(0.75rem, 3vw, 1.5rem);
+  padding-top: max(clamp(3.5rem, 8vw, 6rem), env(safe-area-inset-top));
+  padding-bottom: max(clamp(2rem, 5vw, 4rem), env(safe-area-inset-bottom));
+  padding-left: max(clamp(0.75rem, 3vw, 1.5rem), env(safe-area-inset-left));
+  padding-right: max(clamp(0.75rem, 3vw, 1.5rem), env(safe-area-inset-right));
+  box-sizing: border-box;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: background 0.4s ease, background-color 0.4s ease;
+}
+
+/* ── 1. Default Clean Light Background ── */
+.bgIdle {
+  background-color: #F8FAFC;
+  background-image: none;
+}
+
+/* ── 2. Full-Screen Vibrant Green Fill ── */
+.bgSuccess {
+  background-color: #059669;
+  background-image: linear-gradient(180deg, #10B981 0%, #059669 100%);
+}
+
+/* ── 3. Full-Screen Vibrant Red Fill ── */
+.bgDanger {
+  background-color: #DC2626;
+  background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+}
+
+/* ── Centered Card ── */
+.checkoutCard {
+  width: 100%;
+  max-width: 485px;
+  background: #FFFFFF;
+  border-radius: clamp(14px, 4vw, 20px);
+  border: 1px solid #E2E8F0;
+  box-shadow:
+    0 15px 35px -8px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(16, 185, 129, 0.08);
+  padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2rem);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 1.5rem auto 0;
+  z-index: 1;
+  transition: all 0.3s ease;
+  animation: cardAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cardSuccessBorder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #059669;
+}
+
+.cardDangerBorder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #DC2626;
+}
+
+.cardIdleBorder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+}
+
+/* ── Card Header (Logo + Title) ── */
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(1.35rem, 4vw, 2rem);
+}
+
+.logoWrapper {
+  margin-bottom: clamp(0.75rem, 2.5vw, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoImg {
+  height: clamp(32px, 5vw, 40px);
+  filter: invert();
+  width: auto;
+  object-fit: contain;
+}
+
+.programPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #047857;
+  border-radius: 9999px;
+  font-size: clamp(0.7rem, 2vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.cardTitle {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.22;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.greenGradientText {
+  background: linear-gradient(135deg, #047857 0%, #059669 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cardSubtitle {
+  font-size: clamp(0.8rem, 2.8vw, 0.88rem);
+  color: #64748B;
+  line-height: 1.4;
+  max-width: 400px;
+  margin-bottom: 0.65rem;
+}
+
+/* ── Trust / Social Proof Strip ── */
+.trustStatsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.trustStatItem {
+  font-size: clamp(0.72rem, 2.3vw, 0.76rem);
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.trustStatDot {
+  color: #CBD5E1;
+  font-size: 0.75rem;
+}
+
+/* ── What You Get / Benefits Box ── */
+.benefitsBox {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: clamp(0.85rem, 3vw, 1.1rem);
+  margin-bottom: clamp(1rem, 3vw, 1.25rem);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.benefitsTitle {
+  font-size: clamp(0.78rem, 2.5vw, 0.84rem);
+  font-weight: 700;
+  color: #065F46;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.benefitsIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.benefitsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: clamp(0.76rem, 2.4vw, 0.82rem);
+  color: #1E293B;
+  line-height: 1.35;
+}
+
+.benefitCheck {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+/* ── Form Inputs ── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2.8vw, 1.15rem);
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.label {
+  font-size: clamp(0.8rem, 2.6vw, 0.84rem);
+  font-weight: 600;
+  color: #1E293B;
+  display: flex;
+  align-items: center;
+}
+
+.required {
+  color: #EF4444;
+  font-size: 0.8rem;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.95rem;
+  color: #94A3B8;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.input {
+  width: 100%;
+  height: clamp(44px, 5.5vw, 48px);
+  padding: 0 0.9rem 0 2.75rem;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 16px;
+  /* 16px is required to prevent iOS Safari auto-zoom */
+  color: #0F172A;
+  font-family: inherit;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus {
+  background: #FFFFFF;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.inputError {
+  border-color: #EF4444 !important;
+  background: #FEF2F2 !important;
+}
+
+.errorMessage {
+  font-size: clamp(0.72rem, 2.4vw, 0.78rem);
+  color: #DC2626;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* ── Total Investment Pricing Card ── */
+.investmentCard {
+  background: #F0FDF4;
+  background-image: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+  border: 1.5px solid #86EFAC;
+  border-radius: 12px;
+  padding: clamp(0.85rem, 3vw, 1.05rem) clamp(0.95rem, 3.5vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+}
+
+.investmentTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.investmentLabelBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.investmentTitle {
+  font-size: clamp(0.8rem, 2.5vw, 0.86rem);
+  font-weight: 700;
+  color: #065F46;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.originalPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.originalPriceStrike {
+  font-size: clamp(0.78rem, 2.4vw, 0.85rem);
+  color: #64748B;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.discountBadgePill {
+  display: inline-flex;
+  align-items: center;
+  background: #059669;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  letter-spacing: 0.03em;
+}
+
+.investmentPriceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.finalPayablePrice {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.4rem, 5vw, 1.65rem);
+  font-weight: 900;
+  color: #047857;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.savingsTag {
+  font-size: clamp(0.7rem, 2.2vw, 0.76rem);
+  color: #059669;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.investmentPerkRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: clamp(0.72rem, 2.3vw, 0.78rem);
+  color: #166534;
+  font-weight: 600;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(5, 150, 105, 0.25);
+  line-height: 1.3;
+}
+
+.investmentPerkIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+/* ── Pay Button (Green) ── */
+.payButton {
+  width: 100%;
+  min-height: clamp(46px, 5.8vw, 52px);
+  background: #059669;
+  background-image: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: clamp(0.95rem, 3vw, 1.02rem);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  padding: 0.6rem 1rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .payButton:hover:not(:disabled) {
+    background-image: linear-gradient(135deg, #047857 0%, #059669 100%);
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);
+  }
+}
+
+.payButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.payButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.trustFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  font-size: clamp(0.72rem, 2.3vw, 0.76rem);
+  color: #64748B;
+  margin-top: 0.35rem;
+  font-weight: 500;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pageCentered {
+  justify-content: center;
+  padding-top: max(clamp(1.5rem, 4vw, 2.5rem), env(safe-area-inset-top));
+  padding-bottom: max(clamp(1.5rem, 4vw, 2.5rem), env(safe-area-inset-bottom));
+}
+
+.pageCentered .checkoutCard {
+  margin: auto;
+}
+
+/* ==========================================================================
+   STATE 1: SUCCESS VIEW (MINIMAL & CLEAN)
+   ========================================================================== */
+.successContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(0.35rem, 1.5vw, 0.6rem) 0;
+}
+
+.successIcon {
+  width: clamp(56px, 8vw, 68px);
+  height: clamp(56px, 8vw, 68px);
+  border-radius: 50%;
+  background: #ECFDF5;
+  border: 2.5px solid #10B981;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  flex-shrink: 0;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.successTitle {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.35rem, 4.8vw, 1.65rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.02em;
+}
+
+.successMessage {
+  font-size: clamp(0.86rem, 2.8vw, 0.94rem);
+  color: #334155;
+  line-height: 1.5;
+  max-width: 410px;
+  margin: 0 auto 0.75rem;
+}
+
+.paymentRefPill {
+  display: inline-block;
+  font-size: clamp(0.72rem, 2.2vw, 0.78rem);
+  color: #64748B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.15rem;
+}
+
+.contactDivider {
+  width: 100%;
+  height: 1px;
+  background: #E2E8F0;
+  margin: 0.25rem 0 1.15rem 0;
+}
+
+.minimalContactBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.minimalContactLabel {
+  font-size: clamp(0.78rem, 2.4vw, 0.84rem);
+  color: #64748B;
+  font-weight: 500;
+}
+
+.minimalContactPhone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: clamp(1.15rem, 3.8vw, 1.3rem);
+  font-weight: 800;
+  color: #047857;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.minimalContactPhone:hover {
+  color: #065F46;
+  transform: scale(1.02);
+}
+
+.minimalContactActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.minimalWhatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #25D366;
+  color: #FFFFFF;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-size: clamp(0.82rem, 2.5vw, 0.88rem);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+  transition: all 0.2s ease;
+}
+
+.minimalWhatsappBtn:hover {
+  background: #20BA5A;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(37, 211, 102, 0.4);
+}
+
+.minimalCallBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #F1F5F9;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-size: clamp(0.82rem, 2.5vw, 0.88rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.minimalCallBtn:hover {
+  background: #E2E8F0;
+  transform: translateY(-1px);
+}
+
+.resetWrapper {
+  text-align: center;
+  margin-top: clamp(1rem, 3vw, 1.35rem);
+}
+
+.resetLink {
+  background: transparent;
+  border: none;
+  color: #64748B;
+  font-size: clamp(0.78rem, 2.4vw, 0.84rem);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.resetLink:hover {
+  color: #0F172A;
+  background: #F1F5F9;
+}
+
+/* ==========================================================================
+   STATE 2: DANGER / FAILED / CANCELLED VIEW
+   ========================================================================== */
+.dangerHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(1rem, 3vw, 1.25rem);
+}
+
+.dangerIcon {
+  width: clamp(52px, 7vw, 64px);
+  height: clamp(52px, 7vw, 64px);
+  border-radius: 50%;
+  background: #FEF2F2;
+  border: 2.5px solid #EF4444;
+  color: #DC2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2);
+  animation: shakeIn 0.4s ease forwards;
+  flex-shrink: 0;
+}
+
+@keyframes shakeIn {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dangerTitle {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.2rem, 4vw, 1.45rem);
+  font-weight: 800;
+  color: #991B1B;
+  margin-bottom: 0.35rem;
+}
+
+.dangerSub {
+  font-size: clamp(0.8rem, 2.7vw, 0.88rem);
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.dangerReasonBox {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  padding: clamp(0.7rem, 2.5vw, 0.85rem) clamp(0.8rem, 2.8vw, 1rem);
+  margin-bottom: clamp(1rem, 3vw, 1.25rem);
+  color: #B91C1C;
+  font-size: clamp(0.76rem, 2.5vw, 0.82rem);
+  line-height: 1.4;
+  text-align: left;
+  word-break: break-word;
+}
+
+.retryButton {
+  width: 100%;
+  min-height: clamp(46px, 5.8vw, 50px);
+  background: #DC2626;
+  background-image: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: clamp(0.9rem, 2.8vw, 0.98rem);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  transition: all 0.2s ease;
+  margin-bottom: 0.75rem;
+  box-sizing: border-box;
+  padding: 0.6rem 1rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .retryButton:hover:not(:disabled) {
+    background-image: linear-gradient(135deg, #B91C1C 0%, #DC2626 100%);
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+  }
+}
+
+.backButton {
+  width: 100%;
+  min-height: clamp(40px, 5vw, 44px);
+  background: #FFFFFF;
+  color: #475569;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: clamp(0.82rem, 2.5vw, 0.86rem);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  padding: 0.5rem 0.85rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .backButton:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    color: #0F172A;
+  }
+}
+
+/* ── Horizontal Slide Loop Cards Section ── */
+.loopSection {
+  width: 100%;
+  max-width: min(1080px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+.loopSectionHeader {
+  text-align: center;
+  margin-bottom: clamp(1rem, 3vw, 1.35rem);
+  padding: 0 0.5rem;
+}
+
+.loopPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #047857;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.loopTitle {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.25;
+}
+
+.loopSubtitle {
+  font-size: clamp(0.76rem, 2.4vw, 0.86rem);
+  color: #64748B;
+  margin: 0;
+}
+
+/* ── Marquee Outer Wrapper (with gradient fade masks) ── */
+.marqueeWrapper {
+  width: 100%;
+  max-width: min(1080px, 94vw);
+  overflow: hidden;
+  position: relative;
+  padding: 0.5rem 0;
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%);
+}
+
+/* ── Continuous Horizontal Animated Track ── */
+.marqueeTrack {
+  display: flex;
+  gap: 1.15rem;
+  width: max-content;
+  animation: marqueeLoop 26s linear infinite;
+  will-change: transform;
+}
+
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLoop {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Slide Card Item ── */
+.slideCard {
+  width: clamp(240px, 24vw, 290px);
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.15rem 1rem;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.slideCard:hover {
+  transform: translateY(-2px);
+  border-color: #10B981;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.12);
+}
+
+.slideCardIcon {
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.slideBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.slideCardTitle {
+  font-family: var(--font-heading, inherit);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0.1rem 0 0 0;
+  line-height: 1.25;
+}
+
+.slideCardDesc {
+  font-size: 0.78rem;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Footer ── */
+.footerCopyright {
+  margin-top: clamp(1rem, 3vw, 1.5rem);
+  font-size: clamp(0.7rem, 2.2vw, 0.75rem);
+  color: #94A3B8;
+  text-align: center;
+  z-index: 1;
+  transition: color 0.4s ease;
+  padding: 0 0.5rem;
+  line-height: 1.4;
+}
+
+.footerCopyrightLight {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   BREAKPOINTS & RESPONSIVE REFINEMENTS
+   ========================================================================== */
+
+/* Tablet & Mobile Screens */
+@media (max-width: 640px) {
+  .pageContainer {
+    justify-content: flex-start;
+  }
+}
+
+/* Small Smartphone Screens (<= 480px) */
+@media (max-width: 480px) {
+  .checkoutCard {
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+
+  .priceBox {
+    padding: 0.75rem 0.9rem;
+  }
+}
+
+/* Extra Compact Screens (iPhone SE, Galaxy Fold <= 360px) */
+@media (max-width: 360px) {
+  .checkoutCard {
+    padding: 1.15rem 0.85rem;
+    border-radius: 12px;
+  }
+
+  .input {
+    padding-left: 2.5rem;
+    padding-right: 0.65rem;
+  }
+
+  .inputIcon {
+    left: 0.75rem;
+  }
+
+  .payButton,
+  .whatsappButton,
+  .retryButton {
+    font-size: 0.9rem;
+    gap: 0.4rem;
+  }
+
+  .priceAmount {
+    font-size: 1.25rem;
+  }
+}
+
+/* Short height screens (e.g. mobile landscape or small laptop) */
+@media (max-height: 650px) {
+  .pageContainer {
+    justify-content: flex-start;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .cardHeader {
+    margin-bottom: 0.85rem;
+  }
+
+  .logoWrapper {
+    margin-bottom: 0.5rem;
+  }
+
+  .checkoutCard {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .form {
+    gap: 0.8rem;
+  }
+}

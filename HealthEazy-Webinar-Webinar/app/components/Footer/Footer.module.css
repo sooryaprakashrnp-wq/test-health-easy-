@@ -1,0 +1,183 @@
+/* ==========================================================================
+   HEALTHEAZY — ULTRA MINIMAL FOOTER
+   Clean, Sophisticated, Minimalist with Section Titles & Socials
+   ========================================================================== */
+
+.footerSection {
+  position: relative;
+  width: 100%;
+  background: #090312;
+  border-top: 1px solid rgba(187, 143, 206, 0.1);
+  padding: 1.85rem 1.5rem 1.4rem;
+  color: #e8daef;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.footerContainer {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* ==========================================================================
+   MAIN TOP ROW: Brand (Left) + Section Nav (Center) + Socials (Right)
+   ========================================================================== */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Brand Logo */
+.logoText {
+  font-family: var(--font-heading, "Outfit", sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  transition: opacity 0.2s ease;
+}
+
+.logoText:hover {
+  opacity: 0.85;
+}
+
+.logoDot {
+  color: #bb8fce;
+  font-size: 1.35rem;
+  line-height: 0;
+  margin-left: 2px;
+}
+
+/* Section Nav Links */
+.sectionNav {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.navLink {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: rgba(232, 218, 239, 0.65);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.18s ease;
+  font-family: inherit;
+}
+
+.navLink:hover {
+  color: #ffffff;
+}
+
+.divider {
+  color: rgba(232, 218, 239, 0.2);
+  font-size: 0.7rem;
+  user-select: none;
+}
+
+/* Social Media Icons */
+.socialNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 218, 239, 0.1);
+  color: rgba(232, 218, 239, 0.7);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.socialBtn:hover {
+  transform: translateY(-2px);
+}
+
+.whatsappHover:hover {
+  color: #ffffff;
+  background: rgba(37, 211, 102, 0.18);
+  border-color: rgba(37, 211, 102, 0.5);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+}
+
+.youtubeHover:hover {
+  color: #ffffff;
+  background: rgba(255, 0, 0, 0.18);
+  border-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+}
+
+.instagramHover:hover {
+  color: #ffffff;
+  background: rgba(225, 48, 108, 0.18);
+  border-color: rgba(225, 48, 108, 0.5);
+  box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
+}
+
+/* ==========================================================================
+   BOTTOM ROW: Minimal Copyright
+   ========================================================================== */
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(232, 218, 239, 0.05);
+}
+
+.copyrightText {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(232, 218, 239, 0.38);
+  text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .footerSection {
+    padding: 1.6rem 1rem 5.5rem; /* space for sticky mobile CTA */
+  }
+
+  .topRow {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .sectionNav {
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .socialNav {
+    justify-content: center;
+  }
+
+  .bottomRow {
+    padding-top: 0.75rem;
+  }
+}
