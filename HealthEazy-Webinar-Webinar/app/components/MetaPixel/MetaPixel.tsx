@@ -17,8 +17,8 @@ const PIXEL_ID = "23953719637570571";
 export default function MetaPixel() {
   return (
     <>
-      {/* Meta Pixel Base Code */}
-      <Script id="meta-pixel-init" strategy="afterInteractive">
+      {/* Meta Pixel Base Code (lazyOnload to keep initial render fast) */}
+      <Script id="meta-pixel-init" strategy="lazyOnload">
         {`
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

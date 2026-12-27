@@ -2,18 +2,18 @@ export const WEBINAR_CONFIG = {
   // ── 1. Display Strings ──────────────────────────────────────────────────
   // English display
   eventDate: "Dec 28, 2026 (Mon)",
-  eventTime: "7:00 PM – 8:30 PM (IST)",
+  eventTime: "7:00 PM – 9:00 PM IST",
 
   // Tamil display
   eventDateTa: "டிசம்பர் 28, 2026 (திங்கள்)",
-  eventTimeTa: "மாலை 7:00 – 8:30 (IST)",
+  eventTimeTa: "மாலை 7:00 – 9:00 IST",
 
   // ── 2. Machine-readable datetime (for countdown timer & ISO) ─────────────
   eventDateISO: "2026-12-28T13:30:00.000Z",
 
   // ── 3. IST datetimes for JSON-LD SEO structured data & Calendar ───────────
   eventStartIST: "2026-12-28T19:00:00+05:30",
-  eventEndIST: "2026-12-28T20:30:00+05:30",
+  eventEndIST: "2026-12-28T21:00:00+05:30",
 
   // ── 4. Booking ID Prefix ─────────────────────────────────────────────────
   bookingIdPrefix: "HE-2812",

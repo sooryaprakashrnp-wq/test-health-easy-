@@ -2,8 +2,8 @@
 
 import React from "react";
 import type { MasterclassCopy } from "../../lib/masterclassContent";
+import { TextCard } from "./shared";
 import styles from "./masterclass.module.css";
-import sectionStyles from "./HealthEazySections.module.css";
 
 interface BeforeYouJoinSectionProps {
   copy: MasterclassCopy["beforeJoin"];
@@ -16,22 +16,22 @@ export default function BeforeYouJoinSection({ copy }: BeforeYouJoinSectionProps
         <div className={styles.sectionHeader}>
           <span className={styles.eyebrow}>{copy.eyebrow}</span>
           <h2 className={styles.sectionTitle}>{copy.heading}</h2>
-          {copy.subheading && (
+          {copy.subheading ? (
             <p className={styles.sectionSubtitle}>{copy.subheading}</p>
-          )}
+          ) : null}
         </div>
 
         <div className={styles.beforeGrid}>
           {copy.items.map((item) => (
-            <article
+            <TextCard
               key={item.id}
-              className={`${sectionStyles.beforeCardClean} ${
+              title={item.label}
+              text={item.value}
+              variant="before"
+              className={
                 item.id === "medicine-advice" ? styles.beforeCardFull : ""
-              }`}
-            >
-              <h3 className={sectionStyles.whyCardTitle}>{item.label}</h3>
-              <p className={sectionStyles.whyCardText}>{item.value}</p>
-            </article>
+              }
+            />
           ))}
         </div>
       </div>

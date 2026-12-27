@@ -25,7 +25,7 @@ export default function TestimonialsSection({ copy }: TestimonialsSectionProps) 
                   src={item.videoSrc}
                   poster={item.poster}
                   controls
-                  preload="metadata"
+                  preload="none"
                   playsInline
                   className={styles.videoEl}
                   aria-label={`${item.name} - ${item.city}`}
