@@ -12,7 +12,7 @@ import Script from "next/script";
  * from anywhere in the app (Lead, Purchase, ViewContent, etc.)
  */
 
-const PIXEL_ID = "23953719637570571";
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "23953719637570571";
 
 export default function MetaPixel() {
   return (
@@ -28,7 +28,7 @@ export default function MetaPixel() {
           t.src=v;s=b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '23953719637570571');
+          fbq('init', '${PIXEL_ID}');
           fbq('track', 'PageView');
         `}
       </Script>
@@ -39,7 +39,7 @@ export default function MetaPixel() {
           height="1"
           width="1"
           style={{ display: "none" }}
-          src="https://www.facebook.com/tr?id=23953719637570571&ev=PageView&noscript=1"
+          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
           alt=""
         />
       </noscript>

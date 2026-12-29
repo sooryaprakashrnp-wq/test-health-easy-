@@ -2,15 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { captureCampaign } from "../../lib/campaign";
-import { trackEvent } from "../../lib/analytics";
+import { FEATURE_FLAGS } from "../../lib/features";
 
 /**
- * Invisible tracker component that inspects incoming URL query parameters
- * (e.g. ?campaign=youtube, ?campaign=meta, ?utm_campaign=..., ?utm_source=...)
- * and persists the campaign in browser storage/cookies so registrations can trace attribution.
- *
- * Uses native window.location.search inside useEffect to avoid Next.js useSearchParams
- * prerender / SSG bailouts during production build on Vercel.
+ * Lightweight campaign tracker that captures UTM/campaign query params
+ * and defers Firebase Analytics (gtag.js) until user interaction (or disabled
+ * via NEXT_PUBLIC_ENABLE_ANALYTICS=false) so initial Lighthouse load stays clean.
  */
 export default function CampaignTracker() {
   const trackedRef = useRef<string | null>(null);
@@ -19,17 +16,39 @@ export default function CampaignTracker() {
     if (typeof window === "undefined") return;
 
     const campaign = captureCampaign();
-
-    if (campaign && campaign !== "Direct" && trackedRef.current !== campaign) {
-      trackedRef.current = campaign;
-      console.log(`[CampaignTracker] Detected campaign: ${campaign}`);
-
-      // Track in Firebase Analytics
-      trackEvent("campaign_visit", {
-        campaign_name: campaign,
-        timestamp: Date.now(),
-      });
+    if (!campaign || campaign === "Direct" || trackedRef.current === campaign) {
+      return;
     }
+
+    trackedRef.current = campaign;
+    if (!FEATURE_FLAGS.enableAnalytics) return;
+
+    let sent = false;
+    const sendEvent = () => {
+      if (sent) return;
+      sent = true;
+      import("../../lib/analytics")
+        .then(({ trackEvent }) => {
+          trackEvent("campaign_visit", {
+            campaign_name: campaign,
+            timestamp: Date.now(),
+          });
+        })
+        .catch(() => {
+          // Ignore analytics load failures
+        });
+    };
+
+    const events = ["pointerdown", "scroll", "keydown"] as const;
+    events.forEach((evt) =>
+      window.addEventListener(evt, sendEvent, { once: true, passive: true })
+    );
+    const timer = globalThis.setTimeout(sendEvent, 5000);
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, sendEvent));
+      globalThis.clearTimeout(timer);
+    };
   }, []);
 
   return null;

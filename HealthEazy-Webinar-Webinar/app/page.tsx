@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "./context/LanguageContext";
 import { MASTERCLASS_CONTENT } from "./lib/masterclassContent";
+import { FEATURE_FLAGS } from "./lib/features";
 import MasterclassHero from "./components/masterclass/MasterclassHero";
 import styles from "./components/masterclass/masterclass.module.css";
 
@@ -71,20 +72,40 @@ export default function Home() {
         onRegisterClick={openModal}
       />
 
-      <WhyJoinSection lang={lang} />
-      <WhatMakesDifferentSection lang={lang} />
-      <DiabetesQuizSection lang={lang} onRegisterClick={openModal} />
-      <SouthIndianFoodSection lang={lang} />
-      <OutcomesSection copy={copy.outcomes} onRegisterClick={openModal} />
-      <SyllabusSection copy={copy.syllabus} />
-      <BonusAssetsSection copy={copy.bonuses} />
-      <ExpertTeamSection copy={copy.experts} lang={lang} />
-      <TestimonialsSection copy={copy.testimonials} />
-      <BeforeYouJoinSection copy={copy.beforeJoin} />
+      {FEATURE_FLAGS.showWhyJoin ? <WhyJoinSection lang={lang} /> : null}
+      {FEATURE_FLAGS.showDifferent ? (
+        <WhatMakesDifferentSection lang={lang} />
+      ) : null}
+      {FEATURE_FLAGS.showQuiz ? (
+        <DiabetesQuizSection lang={lang} onRegisterClick={openModal} />
+      ) : null}
+      {FEATURE_FLAGS.showFoodEducation ? (
+        <SouthIndianFoodSection lang={lang} />
+      ) : null}
+      {FEATURE_FLAGS.showOutcomes ? (
+        <OutcomesSection copy={copy.outcomes} onRegisterClick={openModal} />
+      ) : null}
+      {FEATURE_FLAGS.showSyllabus ? (
+        <SyllabusSection copy={copy.syllabus} />
+      ) : null}
+      {FEATURE_FLAGS.showBonuses ? (
+        <BonusAssetsSection copy={copy.bonuses} />
+      ) : null}
+      {FEATURE_FLAGS.showExperts ? (
+        <ExpertTeamSection copy={copy.experts} lang={lang} />
+      ) : null}
+      {FEATURE_FLAGS.showTestimonials ? (
+        <TestimonialsSection copy={copy.testimonials} />
+      ) : null}
+      {FEATURE_FLAGS.showBeforeJoin ? (
+        <BeforeYouJoinSection copy={copy.beforeJoin} />
+      ) : null}
       <FinalCtaSection copy={copy.finalCta} onRegisterClick={openModal} />
       <MasterclassFooter copy={copy.footer} />
 
-      <FloatingCountdownBar lang={lang} onRegisterClick={openModal} />
+      {FEATURE_FLAGS.showCountdownBar ? (
+        <FloatingCountdownBar lang={lang} onRegisterClick={openModal} />
+      ) : null}
 
       {isModalOpen ? (
         <MasterclassModal

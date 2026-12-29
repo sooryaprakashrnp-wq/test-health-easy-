@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import MetaPixel from "./components/MetaPixel";
 import CampaignTracker from "./components/CampaignTracker";
 import { WEBINAR_CONFIG } from "./webinar.config";
+import { FEATURE_FLAGS } from "./lib/features";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -24,6 +25,7 @@ const meeraInimai = localFont({
   src: "../public/fonts/MeeraInimai-Regular.ttf",
   variable: "--font-meera-inimai",
   display: "swap",
+  preload: false,
   weight: "400",
   style: "normal",
 });
@@ -105,12 +107,12 @@ export default function RootLayout({
         />
       </head>
       <body data-paid={IS_PAID ? "true" : "false"}>
-        <CampaignTracker />
-        <MetaPixel />
+        {FEATURE_FLAGS.enableCampaignTracker ? <CampaignTracker /> : null}
+        {FEATURE_FLAGS.enableMetaPixel ? <MetaPixel /> : null}
         <LanguageProvider isPaid={IS_PAID}>
           {children}
         </LanguageProvider>
-        <Analytics />
+        {FEATURE_FLAGS.enableAnalytics ? <Analytics /> : null}
       </body>
     </html>
   );

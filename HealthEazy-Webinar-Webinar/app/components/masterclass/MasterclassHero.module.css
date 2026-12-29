@@ -164,7 +164,7 @@
 }
 
 .langMuted {
-  color: #5a7482;
+  color: #425a6a;
   font-weight: 600;
 }
 
@@ -317,8 +317,6 @@
     radial-gradient(ellipse 50% 60% at 15% 20%, rgba(191, 219, 254, 0.28) 0%, transparent 65%),
     radial-gradient(ellipse 55% 45% at 50% 95%, rgba(219, 234, 254, 0.5) 0%, transparent 70%),
     linear-gradient(160deg, #f4f9fe 0%, #eaf4fe 48%, #e3f0fd 100%);
-  background-size: 140% 140%;
-  animation: heroGradientShift 18s ease-in-out infinite alternate;
   padding: 2rem 0 1.75rem;
   border-bottom: 1px solid rgba(10, 63, 145, 0.12);
 }
@@ -404,6 +402,7 @@
   text-align: center;
   gap: 1.35rem;
   padding-top: 0.5rem;
+  min-height: 360px;
 }
 
 @media (min-width: 980px) {
@@ -412,6 +411,7 @@
     text-align: left;
     padding-top: 0.75rem;
     padding-bottom: 1.5rem;
+    min-height: 460px;
   }
 }
 
@@ -751,6 +751,8 @@
   z-index: 3;
   width: 300px;
   height: 380px;
+  aspect-ratio: 300 / 380;
+  contain: layout style paint;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -997,8 +999,8 @@
   padding: 0.85rem 1.45rem;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
     0 18px 38px -18px rgba(20, 45, 62, 0.16),

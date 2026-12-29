@@ -31,7 +31,8 @@ export default function DoctorPortraitCard({
           priority
           fetchPriority="high"
           loading="eager"
-          sizes="(max-width: 639px) 300px, (max-width: 979px) 360px, 410px"
+          quality={70}
+          sizes="(max-width: 639px) 260px, (max-width: 979px) 340px, 390px"
           className={styles.doctorImg}
         />
       </div>

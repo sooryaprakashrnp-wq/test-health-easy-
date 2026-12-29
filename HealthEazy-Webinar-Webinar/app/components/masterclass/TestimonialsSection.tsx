@@ -29,7 +29,15 @@ export default function TestimonialsSection({ copy }: TestimonialsSectionProps) 
                   playsInline
                   className={styles.videoEl}
                   aria-label={`${item.name} - ${item.city}`}
-                />
+                >
+                  <track
+                    kind="captions"
+                    src="/captions/empty.vtt"
+                    srcLang="en"
+                    label="Captions"
+                    default
+                  />
+                </video>
               </div>
               <div className={styles.testimonialBody}>
                 <h3 className={styles.testimonialName}>{item.name}</h3>

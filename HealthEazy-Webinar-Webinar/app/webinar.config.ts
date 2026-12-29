@@ -1,19 +1,24 @@
 export const WEBINAR_CONFIG = {
   // ── 1. Display Strings ──────────────────────────────────────────────────
-  // English display
-  eventDate: "Dec 28, 2026 (Mon)",
-  eventTime: "7:00 PM – 9:00 PM IST",
+  // English display (tunable via NEXT_PUBLIC_WEBINAR_* in .env.local)
+  eventDate: process.env.NEXT_PUBLIC_WEBINAR_DATE || "Dec 28, 2026 (Mon)",
+  eventTime: process.env.NEXT_PUBLIC_WEBINAR_TIME || "7:00 PM – 9:00 PM IST",
 
   // Tamil display
-  eventDateTa: "டிசம்பர் 28, 2026 (திங்கள்)",
-  eventTimeTa: "மாலை 7:00 – 9:00 IST",
+  eventDateTa:
+    process.env.NEXT_PUBLIC_WEBINAR_DATE_TA || "டிசம்பர் 28, 2026 (திங்கள்)",
+  eventTimeTa:
+    process.env.NEXT_PUBLIC_WEBINAR_TIME_TA || "மாலை 7:00 – 9:00 IST",
 
   // ── 2. Machine-readable datetime (for countdown timer & ISO) ─────────────
-  eventDateISO: "2026-12-28T13:30:00.000Z",
+  eventDateISO:
+    process.env.NEXT_PUBLIC_WEBINAR_DATE_ISO || "2026-12-28T13:30:00.000Z",
 
   // ── 3. IST datetimes for JSON-LD SEO structured data & Calendar ───────────
-  eventStartIST: "2026-12-28T19:00:00+05:30",
-  eventEndIST: "2026-12-28T21:00:00+05:30",
+  eventStartIST:
+    process.env.NEXT_PUBLIC_WEBINAR_START_IST || "2026-12-28T19:00:00+05:30",
+  eventEndIST:
+    process.env.NEXT_PUBLIC_WEBINAR_END_IST || "2026-12-28T21:00:00+05:30",
 
   // ── 4. Booking ID Prefix ─────────────────────────────────────────────────
   bookingIdPrefix: "HE-2812",
