@@ -1,0 +1,15 @@
+export { default as MasterclassHero } from "./masterclasshero";
+export { default as WhyJoinSection } from "./whyjoinsection";
+export { default as WhatMakesDifferentSection } from "./whatmakesdifferentsection";
+export { default as DiabetesQuizSection } from "./diabetesquizsection";
+export { default as SouthIndianFoodSection } from "./southindianfoodsection";
+export { default as OutcomesSection } from "./outcomessection";
+export { default as SyllabusSection } from "./syllabussection";
+export { default as BonusAssetsSection } from "./bonusassetssection";
+export { default as ExpertTeamSection } from "./expertteamsection";
+export { default as TestimonialsSection } from "./testimonialssection";
+export { default as BeforeYouJoinSection } from "./beforeyoujoinsection";
+export { default as FinalCtaSection } from "./finalctasection";
+export { default as MasterclassFooter } from "./masterclassfooter";
+export { default as FloatingCountdownBar } from "./floatingcountdownbar";
+export { default as MasterclassModal } from "./masterclassmodal";
