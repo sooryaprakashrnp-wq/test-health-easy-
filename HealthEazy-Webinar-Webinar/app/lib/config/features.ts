@@ -3,13 +3,8 @@ const readBool = (value: string | undefined, fallback = true): boolean => {
   return value.toLowerCase() === "true" || value === "1";
 };
 
-/**
- * Runtime feature & module flags driven by NEXT_PUBLIC_* environment variables.
- * Configure these in `.env.local` (or Vercel/Docker env settings) to tune modules
- * without touching component code.
- */
 export const FEATURE_FLAGS = {
-  // Tracking & analytics modules (set to "false" to remove third-party JS overhead)
+
   enableMetaPixel: readBool(process.env.NEXT_PUBLIC_ENABLE_META_PIXEL, true),
   enableAnalytics: readBool(process.env.NEXT_PUBLIC_ENABLE_ANALYTICS, true),
   enableCampaignTracker: readBool(
@@ -17,7 +12,6 @@ export const FEATURE_FLAGS = {
     true
   ),
 
-  // Landing page sections (toggle any section on/off via .env)
   showWhyJoin: readBool(process.env.NEXT_PUBLIC_SHOW_WHY_JOIN, true),
   showDifferent: readBool(process.env.NEXT_PUBLIC_SHOW_DIFFERENT, true),
   showQuiz: readBool(process.env.NEXT_PUBLIC_SHOW_QUIZ, true),

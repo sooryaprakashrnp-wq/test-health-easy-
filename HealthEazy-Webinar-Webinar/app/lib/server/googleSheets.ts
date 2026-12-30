@@ -1,13 +1,3 @@
-/**
- * Google Sheets API — Registration Data Logger
- *
- * Appends a new registration row to the configured Google Sheet
- * using Service Account authentication (no OAuth consent needed).
- *
- * Tab 1 ("Success"): Name | Age | Location | Occupation | Mobile No (Whatsapp) | Email Id | Register Id | Payment Id | Registered At
- * Tab 2 ("Dropped"): Name | Age | Location | Occupation | Mobile No (Whatsapp) | Email Id | Payment Id | Dropped At | Reason
- */
-
 import { google } from "googleapis";
 import { WEBINAR_CONFIG } from "../../webinar.config";
 
@@ -31,7 +21,7 @@ interface DroppedData {
   location?: string;
   profession?: string;
   orderId?: string;
-  /** e.g. "modal_dismissed", "payment_failed", "verification_failed" */
+
   reason: string;
   campaign?: string;
 }
@@ -44,7 +34,6 @@ export interface DroppedLeadActionData {
   timestamp?: string;
 }
 
-/** Helper to convert 0-indexed column number to Sheets letter (0 -> A, 25 -> Z, 26 -> AA) */
 function colToLetter(colIndex: number): string {
   let temp = colIndex;
   let letter = "";
@@ -55,10 +44,6 @@ function colToLetter(colIndex: number): string {
   return letter || "A";
 }
 
-/**
- * Create an authenticated Google Sheets client using Service Account credentials
- * stored in environment variables (no JSON file on disk needed).
- */
 function getAuthClient() {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const privateKey = process.env.GOOGLE_PRIVATE_KEY;
@@ -100,17 +85,9 @@ function getAuthClient() {
 const SUCCESS_TAB = "Success";
 const DROPPED_TAB = "Dropped";
 
-// In-memory sequential ID tracker to handle rapid concurrent registrations
-// without generating duplicate booking IDs before Google Sheets rows are committed.
-// Seeded from WEBINAR_CONFIG so prefix and starting sequence always match the active webinar.
 let lastAssignedSeq: number = WEBINAR_CONFIG.bookingIdStartSeq;
 let lastDetectedPrefix: string = WEBINAR_CONFIG.bookingIdPrefix;
 
-/**
- * Generate the next sequential booking ID by reading the highest existing ID from the Success sheet tab.
- * Format: {prefix}-01, {prefix}-02 … (prefix from WEBINAR_CONFIG.bookingIdPrefix)
- * Always assigns the next ID sequentially following the previous ID in the sheet.
- */
 export async function getNextBookingId(options?: {
   spreadsheetId?: string;
   prefix?: string;
@@ -146,7 +123,6 @@ export async function getNextBookingId(options?: {
 
     const sheets = google.sheets({ version: "v4", auth });
 
-    // Read header row from Success tab (or Sheet1 fallback) to find the Register Id column index
     let activeTab = SUCCESS_TAB;
     let headers: string[] = [];
 
@@ -178,9 +154,8 @@ export async function getNextBookingId(options?: {
         col.includes("reg id")
       );
     });
-    const colLetter = colToLetter(regIdColIndex !== -1 ? regIdColIndex : 6); // Default col G
+    const colLetter = colToLetter(regIdColIndex !== -1 ? regIdColIndex : 6);
 
-    // Read all values in that column (skip header row)
     const colRes = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `${activeTab}!${colLetter}2:${colLetter}10000`,
@@ -194,7 +169,7 @@ export async function getNextBookingId(options?: {
       if (!row || row.length === 0) continue;
       const val = String(row[0] || "").trim().toUpperCase();
       if (!val) continue;
-      // Match pattern like NRI-1212-01, HE-1609-20, etc.
+
       const match = val.match(/^([A-Z]+-\d+)-(\d+)$/i);
       if (match) {
         if (!isCustomSheet) {
@@ -232,13 +207,6 @@ export async function getNextBookingId(options?: {
   }
 }
 
-/**
- * Append a registration row to the Google Sheet ("Success" tab).
- *
- * @param data — Registration data to log
- * @param options — Optional target spreadsheetId override (e.g. NRI_CONFIG.sheetId)
- * @returns The updated range string from the Sheets API
- */
 export async function appendRegistration(
   data: RegistrationData,
   options?: { spreadsheetId?: string }
@@ -269,8 +237,6 @@ export async function appendRegistration(
     timeStyle: "short",
   });
 
-  // Standard registration columns — strictly written to columns A–J:
-  // Col A: Name | Col B: Age | Col C: Location | Col D: Occupation | Col E: Mobile No (Whatsapp) | Col F: Email Id | Col G: Register Id | Col H: Payment Id | Col I: Registered At | Col J: Campaign
   const campaignValue = (data.campaign || "Direct").trim();
   const sheetPhone = data.phone.startsWith("+") ? `'${data.phone}` : data.phone;
   let rowValues = [
@@ -289,7 +255,7 @@ export async function appendRegistration(
   let activeTab = SUCCESS_TAB;
 
   try {
-    // Dynamically match header columns if a header row exists
+
     let headerRes;
     try {
       headerRes = await sheets.spreadsheets.values.get({
@@ -313,7 +279,6 @@ export async function appendRegistration(
         return col.includes("campaign") || col.includes("source") || col.includes("utm");
       });
 
-      // If sheet has only 9 columns (A to I) and lacks Campaign column, automatically add "Campaign" to header cell J1
       if (!hasCampaignCol && allHeaders.length === 9) {
         try {
           await sheets.spreadsheets.values.update({
@@ -332,7 +297,6 @@ export async function appendRegistration(
         }
       }
 
-      // Map columns based on headers found
       const maxCols = Math.max(allHeaders.length, 10);
       const mappedHeaders = allHeaders.slice(0, maxCols);
       rowValues = mappedHeaders.map((h: string) => {
@@ -344,15 +308,13 @@ export async function appendRegistration(
         if (col.includes("phone") || col.includes("mobile") || col.includes("whatsapp") || col.includes("contact")) return sheetPhone;
         if (col.includes("email")) return data.email || "";
         if (col.includes("payment")) return data.paymentId;
-        // ⚠️ Date/time check MUST come before "register" check —
-        // "Registered At".includes("register") = true, which would wrongly return bookingId
+
         if (col.includes("date") || col.includes("time") || col.includes("timestamp") || col.includes("created") || col.includes("registered at")) return timestamp;
         if ((col.includes("register") && !col.includes("at")) || col.includes("booking") || col.includes("reg id") || col === "id") return data.bookingId;
         if (col.includes("campaign") || col.includes("source") || col.includes("utm")) return campaignValue;
         return "";
       });
 
-      // If header row had fewer than 10 columns and didn't include campaign, append it
       if (!hasCampaignCol) {
         rowValues.push(campaignValue);
       }
@@ -361,7 +323,6 @@ export async function appendRegistration(
     console.warn("[Google Sheets] Header check on Success tab failed, using default column order:", err);
   }
 
-  // Find next empty row deterministically so it writes strictly across mapped columns
   const colARes = await sheets.spreadsheets.values.get({
     spreadsheetId,
     range: `${activeTab}!A:A`,
@@ -390,9 +351,6 @@ export async function appendRegistration(
   return updatedRange;
 }
 
-/**
- * Check if a payment ID has already been recorded in Google Sheet (Deduplication)
- */
 export async function isPaymentAlreadyRecorded(paymentId: string): Promise<boolean> {
   if (!paymentId) return false;
   const spreadsheetId = WEBINAR_CONFIG.sheetId;
@@ -422,7 +380,7 @@ export async function isPaymentAlreadyRecorded(paymentId: string): Promise<boole
     let paymentColIndex = headerRow.findIndex((h: unknown) =>
       String(h || "").trim().toLowerCase().includes("payment")
     );
-    if (paymentColIndex === -1) paymentColIndex = 7; // Fallback Column H
+    if (paymentColIndex === -1) paymentColIndex = 7;
 
     const colLetter = colToLetter(paymentColIndex);
     const response = await sheets.spreadsheets.values.get({
@@ -437,14 +395,6 @@ export async function isPaymentAlreadyRecorded(paymentId: string): Promise<boole
   }
 }
 
-/**
- * Append a dropped/failed user row to the "Dropped" sheet tab.
- *
- * Creates the tab automatically if it doesn't exist with headers:
- *   Name | Phone | Email | Age | Location | Profession | Order ID | Reason | Date/Time
- *
- * @param data — Drop data to log
- */
 export async function appendDropped(
   data: DroppedData
 ): Promise<string> {
@@ -470,7 +420,7 @@ export async function appendDropped(
   });
 
   try {
-    // Ensure the "Dropped" sheet tab exists; if not, create it
+
     const meta = await sheets.spreadsheets.get({ spreadsheetId });
     const droppedSheet = meta.data.sheets?.find(
       (s) => s.properties?.title === "Dropped"
@@ -494,7 +444,6 @@ export async function appendDropped(
         },
       });
 
-      // Add header row to the new sheet: Location after Age
       await sheets.spreadsheets.values.update({
         spreadsheetId,
         range: "Dropped!A1:I1",
@@ -509,7 +458,6 @@ export async function appendDropped(
       console.log("[Google Sheets] Created 'Dropped' tab with header row (Location after Age)");
     }
 
-    // Check existing data and header row in "Dropped"
     const existingData = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: "Dropped!A:Z",
@@ -524,7 +472,6 @@ export async function appendDropped(
       (h) => h.includes("location") || h.includes("place") || h.includes("city")
     );
 
-    // If only header row exists (or empty), update header to ensure standard column order
     const desiredHeaders = [
       "Name",
       "Age",
@@ -568,25 +515,23 @@ export async function appendDropped(
     let dateCol = lowerHeaders.findIndex((h) => h.includes("dropped at") || h.includes("date") || h.includes("time"));
     if (dateCol === -1) dateCol = 7;
 
-    let existingRowIndex = -1; // 1-based index in sheet
+    let existingRowIndex = -1;
     let existingReason = "";
 
     if (data.orderId && rows.length > 1) {
       for (let i = 1; i < rows.length; i++) {
         if (rows[i][orderIdCol] === data.orderId) {
-          existingRowIndex = i + 1; // 1-indexed for Sheets range
+          existingRowIndex = i + 1;
           existingReason = rows[i][reasonCol] || "";
           break;
         }
       }
     }
 
-    // If row exists for this orderId:
     if (existingRowIndex !== -1) {
       const isIncomingDismissed = data.reason.startsWith("modal_dismissed");
       const isExistingFailed = existingReason.toLowerCase().includes("failed");
 
-      // Don't downgrade a payment_failed status to modal_dismissed
       if (isIncomingDismissed && isExistingFailed) {
         console.log(
           `[Google Sheets] Order ${data.orderId} is already recorded as '${existingReason}'. Skipping modal_dismissed overwrite.`
@@ -594,7 +539,6 @@ export async function appendDropped(
         return "skipped_already_failed";
       }
 
-      // Update existing row with new failure / drop status and latest timestamp
       const reasonLetter = colToLetter(reasonCol);
       const dateLetter = colToLetter(dateCol);
       const startLetter = colToLetter(Math.min(reasonCol, dateCol));
@@ -679,7 +623,6 @@ export async function appendDropped(
       ];
     }
 
-    // Find next empty row deterministically so it writes strictly across mapped columns
     const colARes = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: "Dropped!A:A",
@@ -710,10 +653,6 @@ export async function appendDropped(
   }
 }
 
-/**
- * If an order was previously logged in the "Dropped" sheet, mark it as Converted
- * upon successful payment so the operations team knows the user completed the checkout.
- */
 export async function markDroppedAsConverted(
   orderId: string,
   paymentId: string,
@@ -747,7 +686,6 @@ export async function markDroppedAsConverted(
 
     let targetRowIndex = -1;
 
-    // 1. Match by orderId if provided
     if (orderId) {
       for (let i = 1; i < rows.length; i++) {
         if (rows[i][orderIdCol] === orderId) {
@@ -757,7 +695,6 @@ export async function markDroppedAsConverted(
       }
     }
 
-    // 2. Fallback: match by 10-digit phone (search from newest row backwards)
     if (targetRowIndex === -1 && phone) {
       const cleanTargetPhone = phone.replace(/\D/g, "").slice(-10);
       if (cleanTargetPhone) {
@@ -805,14 +742,6 @@ export async function markDroppedAsConverted(
   }
 }
 
-/**
- * Update a dropped lead's boolean action flags in Google Sheets ("Dropped" tab)
- *
- * Supported Actions:
- *   - REQUEST_CALLBACK / 1_TO_1_CALL_REQUEST / CALL_REQUEST -> "1 to 1 Call Request" = TRUE
- *   - SUCCESS_STORY_VIEWED / WATCH_SUCCESS_STORY / SUCCESS_STORY -> "Success Story Viewed" = TRUE
- *   - RE_REGISTER_ATTEMPT / RE_REGISTER -> "Re register attempt" = TRUE
- */
 export async function updateDroppedLeadAction(
   data: DroppedLeadActionData
 ): Promise<{ success: boolean; message: string; updatedRange?: string }> {
@@ -840,7 +769,6 @@ export async function updateDroppedLeadAction(
   try {
     const sheets = google.sheets({ version: "v4", auth });
 
-    // 1. Ensure the "Dropped" sheet tab exists; if not, create it
     const meta = await sheets.spreadsheets.get({ spreadsheetId });
     const droppedSheet = meta.data.sheets?.find(
       (s) => s.properties?.title === "Dropped"
@@ -865,14 +793,12 @@ export async function updateDroppedLeadAction(
       console.log("[Google Sheets] Created missing 'Dropped' tab");
     }
 
-    // Fetch existing "Dropped" tab
     const existingData = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: "Dropped!A:Z",
     });
     const rows = existingData.data.values || [];
 
-    // Ensure header row exists with the 3 action columns
     const standardHeaders = [
       "Name",
       "Age",
@@ -901,14 +827,14 @@ export async function updateDroppedLeadAction(
       });
       headerRow = standardHeaders;
     } else {
-      // If header exists but is missing the 3 action columns, append them
+
       let lowerHeaders = headerRow.map((h) => String(h || "").trim().toLowerCase());
       let hasReRegCol = lowerHeaders.some((h) => h.includes("re register") || h.includes("re-register") || h.includes("register attempt"));
       let hasSuccessCol = lowerHeaders.some((h) => h.includes("success") || h.includes("story"));
       let hasCallCol = lowerHeaders.some((h) => h.includes("1 to 1") || h.includes("1-to-1") || h.includes("call"));
 
       if (!hasSuccessCol || !hasCallCol || !hasReRegCol) {
-        // Ensure at least 12 columns
+
         const updatedHeader = [...headerRow];
         while (updatedHeader.length < 9) updatedHeader.push("");
         if (!hasReRegCol) updatedHeader[9] = "Re register attempt";
@@ -929,22 +855,20 @@ export async function updateDroppedLeadAction(
 
     const lowerHeaders = headerRow.map((h) => String(h || "").trim().toLowerCase());
 
-    // Resolve column indexes
     let phoneCol = lowerHeaders.findIndex(
       (h) => h.includes("phone") || h.includes("mobile") || h.includes("whatsapp") || h.includes("contact")
     );
-    if (phoneCol === -1) phoneCol = 4; // Default Col E
+    if (phoneCol === -1) phoneCol = 4;
 
     let reRegCol = lowerHeaders.findIndex((h) => h.includes("re register") || h.includes("re-register") || h.includes("register attempt"));
-    if (reRegCol === -1) reRegCol = 9; // Default Col J
+    if (reRegCol === -1) reRegCol = 9;
 
     let successCol = lowerHeaders.findIndex((h) => h.includes("success") || h.includes("story"));
-    if (successCol === -1) successCol = 10; // Default Col K
+    if (successCol === -1) successCol = 10;
 
     let callCol = lowerHeaders.findIndex((h) => h.includes("1 to 1") || h.includes("1-to-1") || h.includes("call"));
-    if (callCol === -1) callCol = 11; // Default Col L
+    if (callCol === -1) callCol = 11;
 
-    // Match Action to Target Column
     const normAction = data.action.toUpperCase().trim();
     let targetColIndex = -1;
     let actionName = "";
@@ -964,24 +888,23 @@ export async function updateDroppedLeadAction(
       targetColIndex = reRegCol;
       actionName = "Re register attempt";
     } else {
-      // Default fallback if unknown action
+
       targetColIndex = callCol;
       actionName = `Action: ${data.action}`;
     }
 
     const targetColLetter = colToLetter(targetColIndex);
 
-    // Find row by phone number (search from bottom to top for latest entry)
     let targetRowIndex = -1;
     if (rows.length > 1) {
       for (let i = rows.length - 1; i >= 1; i--) {
         const row = rows[i] || [];
         const colPhone = String(row[phoneCol] || "").replace(/\D/g, "").slice(-10);
         if (colPhone === cleanPhone) {
-          targetRowIndex = i + 1; // 1-based index in Sheets
+          targetRowIndex = i + 1;
           break;
         }
-        // Fallback: Check all columns in this row for the 10-digit number
+
         const matchesAnyCol = row.some((cell: unknown) => {
           const val = String(cell || "").replace(/\D/g, "").slice(-10);
           return val === cleanPhone;
@@ -1001,7 +924,7 @@ export async function updateDroppedLeadAction(
     });
 
     if (targetRowIndex !== -1) {
-      // Update the boolean cell to TRUE
+
       const updateRes = await sheets.spreadsheets.values.update({
         spreadsheetId,
         range: `Dropped!${targetColLetter}${targetRowIndex}`,
@@ -1021,7 +944,7 @@ export async function updateDroppedLeadAction(
         updatedRange: updateRes.data.updatedRange ?? `Dropped!${targetColLetter}${targetRowIndex}`,
       };
     } else {
-      // Row not found — append new row with this action flagged TRUE
+
       const nextRowIndex = rows.length > 0 ? rows.length + 1 : 2;
       const maxCols = Math.max(12, targetColIndex + 1);
       const newRow = Array(maxCols).fill("");
@@ -1084,9 +1007,6 @@ export interface RegisteredParticipant {
   bookingId?: string;
 }
 
-/**
- * Normalizes a date string or day descriptor into comparable tokens
- */
 function normalizeDateStr(val: string): string[] {
   if (!val) return [];
   const clean = String(val).trim().toLowerCase();
@@ -1096,7 +1016,6 @@ function normalizeDateStr(val: string): string[] {
   variations.add(clean.replace(/[\/\.-]/g, "-"));
   variations.add(clean.replace(/[\/\.-]/g, "/"));
 
-  // Attempt JavaScript Date parsing
   try {
     const d = new Date(val);
     if (!isNaN(d.getTime())) {
@@ -1114,7 +1033,6 @@ function normalizeDateStr(val: string): string[] {
     // Ignore date parse errors
   }
 
-  // Handle DD-MM-YYYY or DD/MM/YYYY regex
   const dmyMatch = clean.match(/^(\d{1,2})[\/\.-](\d{1,2})[\/\.-](\d{2,4})$/);
   if (dmyMatch) {
     const d = dmyMatch[1].padStart(2, "0");
@@ -1132,12 +1050,6 @@ function normalizeDateStr(val: string): string[] {
 export const DEFAULT_EXPERT_SESSION_SPREADSHEET_ID = "1hqQfB9C71iCN1Zl7Y4E27O7w0PlYf86H_uzR6dzIKos";
 export const DEFAULT_CHALLENGE_SPREADSHEET_ID = DEFAULT_EXPERT_SESSION_SPREADSHEET_ID;
 
-/**
- * Reads morning expert session and notification records from the specified Google Sheet.
- * Each month is stored in a separate capitalized tab (e.g., "September", "October", "November").
- * Expected Columns:
- *   Date | Challenge | Activity | Mindset Nugget | Session By | Expert Id | 6 PM Notification | 9 PM Notification | [6 PM Sent] | [9 PM Sent]
- */
 export async function getMorningExpertSessionData(options?: {
   spreadsheetId?: string;
   tabName?: string;
@@ -1191,14 +1103,13 @@ export async function getMorningExpertSessionData(options?: {
   try {
     const sheets = google.sheets({ version: "v4", auth });
 
-    // 1. Calculate Target Date & Month in IST
     const now = new Date();
     const offsetDays =
       options?.daysOffset !== undefined
         ? options.daysOffset
         : options?.targetDateMode === "today"
         ? 0
-        : 1; // Default to tomorrow (+1 day) for evening reminders
+        : 1;
 
     let targetDate = options?.date;
     let targetMonthLong = "";
@@ -1224,7 +1135,6 @@ export async function getMorningExpertSessionData(options?: {
       targetMonthShort = targetTime.toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", month: "short" });
     }
 
-    // 2. Determine active tab name (Matches capitalized month tabs like "September", "October", etc.)
     const meta = await sheets.spreadsheets.get({ spreadsheetId });
     const sheetTitles = (meta.data.sheets || [])
       .map((s) => s.properties?.title || "")
@@ -1232,7 +1142,6 @@ export async function getMorningExpertSessionData(options?: {
 
     let activeTab = "";
 
-    // A. Explicit tabName in options
     if (options?.tabName) {
       const exact = sheetTitles.find((t) => t.toLowerCase() === options.tabName?.toLowerCase());
       const partial = sheetTitles.find((t) => t.toLowerCase().includes(options.tabName?.toLowerCase() || ""));
@@ -1243,7 +1152,6 @@ export async function getMorningExpertSessionData(options?: {
       activeTab = exact || envTab;
     }
 
-    // B. Auto-detect based on Target Date Month (e.g. "September", "October", "November")
     if (!activeTab && targetMonthLong) {
       const monthMatch = sheetTitles.find((t) => {
         const lower = t.toLowerCase().trim();
@@ -1261,7 +1169,6 @@ export async function getMorningExpertSessionData(options?: {
       }
     }
 
-    // C. Fallback to candidate keywords or first sheet tab
     if (!activeTab) {
       const candidate = sheetTitles.find((t) => {
         const lower = t.toLowerCase();
@@ -1276,7 +1183,6 @@ export async function getMorningExpertSessionData(options?: {
       activeTab = candidate || sheetTitles[0] || "September";
     }
 
-    // 3. Fetch data from active month tab
     const res = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `${activeTab}!A1:Z500`,
@@ -1295,7 +1201,6 @@ export async function getMorningExpertSessionData(options?: {
       };
     }
 
-    // 3. Locate header row (search first 3 rows for columns)
     let headerRowIndex = 0;
     let headers: string[] = [];
 
@@ -1321,7 +1226,6 @@ export async function getMorningExpertSessionData(options?: {
 
     const lowerHeaders = headers.map((h) => h.toLowerCase());
 
-    // Resolve column indexes with intelligent matching
     const findCol = (...keywords: string[]): number => {
       for (const kw of keywords) {
         const exact = lowerHeaders.indexOf(kw.toLowerCase());
@@ -1367,7 +1271,6 @@ export async function getMorningExpertSessionData(options?: {
       const rowNotif9 = getVal(notif9Col);
       const rowStatusChallenge = getVal(statusChallengeCol);
 
-      // Skip completely empty rows
       if (
         !rowDate &&
         !rowChallenge &&
@@ -1410,10 +1313,8 @@ export async function getMorningExpertSessionData(options?: {
       });
     }
 
-    // 4. Find matched row(s) based on criteria
     let matchedRows: MorningExpertSessionData[] = [];
 
-    // A. Explicit row index
     if (options?.rowIndex !== undefined && options.rowIndex > 0) {
       const found = parsedRows.find((r) => r.rowIndex === options.rowIndex);
       if (found) {
@@ -1421,7 +1322,6 @@ export async function getMorningExpertSessionData(options?: {
       }
     }
 
-    // B. Explicit day number (e.g. day=1 or day="Day 1")
     if (matchedRows.length === 0 && options?.day !== undefined) {
       const targetDayStr = String(options.day).toLowerCase().trim();
       matchedRows = parsedRows.filter((r) => {
@@ -1436,7 +1336,6 @@ export async function getMorningExpertSessionData(options?: {
       });
     }
 
-    // C. Explicit or Tomorrow's/Today's date in IST
     if (matchedRows.length === 0) {
       const targetDateNorms = normalizeDateStr(targetDate);
 
@@ -1445,7 +1344,6 @@ export async function getMorningExpertSessionData(options?: {
         return targetDateNorms.some((t) => rowDateNorms.includes(t));
       });
 
-      // Fallback: substring / includes match
       if (matchedRows.length === 0 && targetDate) {
         const cleanTarget = targetDate.toLowerCase().trim();
         matchedRows = parsedRows.filter((r) => {
@@ -1483,9 +1381,6 @@ export async function getMorningExpertSessionData(options?: {
 
 export const getChallengeData = getMorningExpertSessionData;
 
-/**
- * Updates the sent status (TRUE / FALSE) of a 6 PM or 9 PM Notification in the Google Sheet.
- */
 export async function updateMorningExpertSessionStatus(options: {
   spreadsheetId?: string;
   tabName?: string;
@@ -1539,7 +1434,6 @@ export async function updateMorningExpertSessionStatus(options: {
       activeTab = candidate || sheetTitles[0] || "September";
     }
 
-    // Read header row
     const headerRes = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `${activeTab}!1:1`,
@@ -1587,7 +1481,6 @@ export async function updateMorningExpertSessionStatus(options: {
       }
     });
 
-    // If column header does not exist, append it to the header row
     if (colIndex === -1) {
       colIndex = headers.length;
       const colLetter = colToLetter(colIndex);
@@ -1642,9 +1535,6 @@ export async function updateMorningExpertSessionStatus(options: {
 
 export const updateChallengeNotificationStatus = updateMorningExpertSessionStatus;
 
-/**
- * Retrieves registered participants from the Success tab in Google Sheets.
- */
 export async function getRegisteredParticipants(options?: {
   spreadsheetId?: string;
   tabName?: string;
@@ -1744,10 +1634,6 @@ export async function getRegisteredParticipants(options?: {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// WHATSAPP TRACKER (HealthEazy Re-Targetting Leads)
-// ═══════════════════════════════════════════════════════════════════════════
-
 export const WHATSAPP_TRACKER_SHEET_ID =
   process.env.WHATSAPP_TRACKER_SHEET_ID ||
   "1adnOUbvG0rVKyLIJHrXKRHYh4hEnWgCI1p7JkzraPYc";
@@ -1761,11 +1647,6 @@ export interface WhatsappTrackerPayload {
   name?: string;
 }
 
-/**
- * Updates or logs an action in the "Whatsapp Tracker" tab of sheet: 1adnOUbvG0rVKyLIJHrXKRHYh4hEnWgCI1p7JkzraPYc
- * Matches row by msgId (first priority) or mobile number (last 10 digits).
- * Directly writes the received action value into the "Action" column.
- */
 export async function updateWhatsappTrackerAction(
   data: WhatsappTrackerPayload
 ): Promise<{
@@ -1799,11 +1680,9 @@ export async function updateWhatsappTrackerAction(
   try {
     const sheets = google.sheets({ version: "v4", auth });
 
-    // 1. Locate the "Whatsapp Tracker" tab
     const meta = await sheets.spreadsheets.get({ spreadsheetId });
     const allTabs = meta.data.sheets || [];
 
-    // Look for tab named "Whatsapp Tracker" case-insensitively
     let trackerTab = allTabs.find((s) => {
       const title = (s.properties?.title || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
       return title === "whatsapptracker";
@@ -1823,7 +1702,6 @@ export async function updateWhatsappTrackerAction(
 
     let tabTitle = trackerTab?.properties?.title || "Whatsapp Tracker";
 
-    // If tab doesn't exist, create it
     if (!trackerTab) {
       await sheets.spreadsheets.batchUpdate({
         spreadsheetId,
@@ -1842,14 +1720,12 @@ export async function updateWhatsappTrackerAction(
       console.log(`[Google Sheets] Created missing '${tabTitle}' tab`);
     }
 
-    // 2. Fetch existing rows from the tab
     const existingData = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `'${tabTitle}'!A:Z`,
     });
     const rows = existingData.data.values || [];
 
-    // Standard headers for Whatsapp Tracker: Msg Id | Name | Mobile No | Status | Reason | Action
     const standardHeaders = ["Msg Id", "Name", "Mobile No", "Status", "Reason", "Action"];
     let headerRow: string[] = (rows[0] as string[]) || [];
 
@@ -1865,7 +1741,6 @@ export async function updateWhatsappTrackerAction(
       headerRow = standardHeaders;
     }
 
-    // Find column indexes
     let lowerHeaders = headerRow.map((h) => String(h || "").trim().toLowerCase());
 
     let actionCol = lowerHeaders.findIndex((h) => h === "action" || h.includes("action"));
@@ -1900,12 +1775,11 @@ export async function updateWhatsappTrackerAction(
     let statusCol = lowerHeaders.findIndex((h) => h.includes("status"));
     let reasonCol = lowerHeaders.findIndex((h) => h.includes("reason"));
 
-    // 3. Search for matching row (search from bottom to top for latest entry)
     let targetRowIndex = -1;
     let matchedBy: "msgId" | "mobile" | undefined;
 
     if (rows.length > 1) {
-      // Step A: Priority match by msgId if provided
+
       if (cleanMsgId) {
         for (let i = rows.length - 1; i >= 1; i--) {
           const row = rows[i] || [];
@@ -1918,7 +1792,6 @@ export async function updateWhatsappTrackerAction(
         }
       }
 
-      // Step B: Match by mobile number if not yet matched
       if (targetRowIndex === -1 && (cleanMobile10 || cleanMobileFull)) {
         for (let i = rows.length - 1; i >= 1; i--) {
           const row = rows[i] || [];
@@ -1934,7 +1807,6 @@ export async function updateWhatsappTrackerAction(
             break;
           }
 
-          // Fallback check: check all cells in row for the 10-digit mobile
           if (cleanMobile10) {
             const rowMatches = row.some((cell: unknown) => {
               const digits = String(cell || "").replace(/\D/g, "");
@@ -1952,7 +1824,6 @@ export async function updateWhatsappTrackerAction(
 
     const targetActionColLetter = colToLetter(actionCol);
 
-    // 4. Update existing row or append new row
     if (targetRowIndex !== -1) {
       const cellRange = `'${tabTitle}'!${targetActionColLetter}${targetRowIndex}`;
       await sheets.spreadsheets.values.update({
@@ -1977,7 +1848,7 @@ export async function updateWhatsappTrackerAction(
         updatedRange: cellRange,
       };
     } else {
-      // Row not found — append a new entry to the tracker
+
       const nextRowIndex = rows.length > 0 ? rows.length + 1 : 2;
       const maxCols = Math.max(headerRow.length, actionCol + 1, 6);
       const newRow = Array(maxCols).fill("");

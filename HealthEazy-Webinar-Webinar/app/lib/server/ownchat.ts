@@ -1,42 +1,18 @@
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
-/**
- * OwnChat — WhatsApp Business API Integration
- *
- * Sends approved template messages to users via the OwnChat platform.
- * Templates must be pre-approved in the OwnChat dashboard before use.
- */
-
-
 interface WhatsAppNotificationData {
-  /** Recipient phone number (10 digits, without country code) */
+
   phone: string;
-  /** Recipient name for template personalization */
+
   name: string;
-  /** Booking ID for confirmation */
+
   bookingId: string;
-  /** Masterclass date string */
+
   eventDate: string;
-  /** Masterclass time string */
+
   eventTime: string;
 }
 
-/**
- * Send a WhatsApp template message via OwnChat API.
- *
- * Template components are configured via env vars:
- *   OWNCHAT_HEADER_PARAMS_COUNT — number of params in the header (0 or 1)
- *   OWNCHAT_BODY_PARAMS_COUNT   — number of params in the body (0, 1, 2, or 4)
- *
- * Header {{1}} = Customer Name (when OWNCHAT_HEADER_PARAMS_COUNT=1)
- * Body {{1}} = Customer Name, {{2}} = Date+Time, etc.
- *
- * @param data — Notification data including phone and template variables
- * @returns The API response body
- */
-/**
- * Format phone to E.164 without "+" (e.g., "9876543210" → "919876543210", "+971501234567" → "971501234567")
- */
 function normalizeWhatsAppPhone(phone: string): string {
   const trimmed = (phone || "").trim();
   const digits = trimmed.replace(/\D/g, "");
@@ -69,13 +45,8 @@ export async function sendWhatsAppNotification(
     return { success: false, error: "Missing or placeholder OwnChat configuration" };
   }
 
-  // Format phone to E.164 without "+" (e.g., "9876543210" → "919876543210", "+971501234567" → "971501234567")
   const formattedPhone = normalizeWhatsAppPhone(data.phone);
 
-  // ── Header parameters (─────────────────────────────────────────
-  // OWNCHAT_HEADER_PARAMS_COUNT controls whether the template header is dynamic.
-  //   "0" or unset → static header (no variables)
-  //   "1"          → header has {{1}} = Customer Name
   const headerParamCount = process.env.OWNCHAT_HEADER_PARAMS_COUNT || "0";
   let headerParameters: Array<{ type: string; text: string }> = [];
 
@@ -83,12 +54,6 @@ export async function sendWhatsAppNotification(
     headerParameters = [{ type: "text", text: data.name }];
   }
 
-  // ── Body parameters ─────────────────────────────────────────────
-  // OWNCHAT_BODY_PARAMS_COUNT controls how many dynamic variables the body has.
-  //   "0" or unset → static body
-  //   "1" or "name" → body has {{1}} = Customer Name
-  //   "2"           → body has {{1}} = Name, {{2}} = Date & Time
-  //   "4"           → body has {{1}} = Name, {{2}} = Booking ID, {{3}} = Date, {{4}} = Time
   const bodyParamCount = process.env.OWNCHAT_BODY_PARAMS_COUNT || "0";
   let parameters: Array<{ type: string; text: string }> = [];
 
@@ -107,7 +72,7 @@ export async function sendWhatsAppNotification(
       { type: "text", text: data.eventTime },
     ];
   } else {
-    // "0" or unset → static body, no variables
+
     parameters = [];
   }
 
@@ -117,7 +82,6 @@ export async function sendWhatsAppNotification(
 
     const components: Array<Record<string, unknown>> = [];
 
-    // Add header component if the template header has dynamic parameters
     if (headerParameters.length > 0) {
       components.push({
         type: "header",
@@ -125,7 +89,6 @@ export async function sendWhatsAppNotification(
       });
     }
 
-    // Add body component if the template body has dynamic parameters
     if (parameters.length > 0) {
       components.push({
         type: "body",
@@ -133,7 +96,6 @@ export async function sendWhatsAppNotification(
       });
     }
 
-    // Add button parameter if template has a dynamic URL button
     if (buttonUrlParam) {
       components.push({
         type: "button",
@@ -199,47 +161,41 @@ export async function sendWhatsAppNotification(
 }
 
 export interface OwnChatWebhookData {
-  /** Name */
+
   name: string;
-  /** Age */
+
   age?: string | number;
-  /** Location */
+
   location?: string;
-  /** Mobile No (Whatsapp) */
+
   phone: string;
-  /** Email Id */
+
   email?: string;
-  /** Occupation */
+
   occupation?: string;
   profession?: string;
-  /** Register Id / Booking ID */
+
   registerId?: string;
   bookingId?: string;
-  /** Payment Id */
+
   paymentId?: string;
-  /** Masterclass Date */
+
   eventDate?: string;
   masterclassDate?: string;
-  /** Masterclass Time */
+
   eventTime?: string;
   masterclassTime?: string;
-  /** WhatsApp Community / Group URL */
+
   whatsappCommunityUrl?: string;
-  /** Registered At (defaults to current Indian time) */
+
   registeredAt?: string;
-  /** Status: "registered" or "dropped" */
+
   status: "registered" | "dropped" | string;
 }
 
 const DEFAULT_OWNCHAT_WEBHOOK_URL =
   "https://api.ownchat.app/apps/6aaccd43511b03849684c9e1/events/6aaccd43511b03849684c9e2";
 
-/**
- * Share submitted form / registration data to OwnChat Event Webhook.
- *
- * @param data - Participant details and status ("registered" | "dropped")
- * @returns Status of the webhook dispatch
- */
 export async function sendToOwnChatWebhook(
   data: OwnChatWebhookData,
   customWebhookUrl?: string
@@ -261,8 +217,6 @@ export async function sendToOwnChatWebhook(
     WEBINAR_CONFIG.whatsappCommunityUrl ||
     "";
 
-  // 1. Format readable date & time string from config (e.g. "23 Sep 2026, 7:00 PM")
-  // 2. Format standard ISO 8601 string (e.g. "2026-09-23T13:30:00.000Z")
   let masterclassDateTime = "23 Sep 2026, 7:00 PM";
   let masterclassDateTimeISO: string = WEBINAR_CONFIG.eventDateISO || "";
   try {
@@ -365,10 +319,6 @@ export async function sendToOwnChatWebhook(
   }
 }
 
-/**
- * 1. Free Webinar Webhook Dispatcher
- * Triggered on free webinar registrations.
- */
 export async function sendToOwnChatFreeWebhook(
   data: OwnChatWebhookData
 ): Promise<{ success: boolean; error?: string }> {
@@ -379,10 +329,6 @@ export async function sendToOwnChatFreeWebhook(
   return sendToOwnChatWebhook(data, freeUrl);
 }
 
-/**
- * 2. Paid Webinar (₹99) Webhook Dispatcher
- * Triggered on ₹99 paid registrations and drop-offs.
- */
 export async function sendToOwnChatPaidWebhook(
   data: OwnChatWebhookData
 ): Promise<{ success: boolean; error?: string }> {
@@ -393,13 +339,12 @@ export async function sendToOwnChatPaidWebhook(
   return sendToOwnChatWebhook(data, paidUrl);
 }
 
-
 export interface MorningExpertSessionPayload {
-  /** Recipient mobile number (10 digits or with +91) */
+
   phone: string;
-  /** Recipient name for template personalization (default: "Doctor / Expert") */
+
   name?: string;
-  /** Sheet session data row */
+
   sessionData?: {
     date: string;
     challenge?: string;
@@ -412,7 +357,7 @@ export interface MorningExpertSessionPayload {
     rowIndex?: number;
     rawRow?: Record<string, string>;
   };
-  /** Legacy alias for sessionData */
+
   challengeData?: {
     date: string;
     challenge?: string;
@@ -425,25 +370,22 @@ export interface MorningExpertSessionPayload {
     rowIndex?: number;
     rawRow?: Record<string, string>;
   };
-  /** WhatsApp template name (falls back to process.env.OWNCHAT_EXPERT_SESSION_TEMPLATE_NAME or OWNCHAT_TEMPLATE_NAME) */
+
   templateName?: string;
-  /** Template language code (default: en_US) */
+
   templateLang?: string;
-  /** Notification type: "6pm" | "9pm" | "custom" */
+
   notificationType?: "6pm" | "9pm" | "custom" | string;
-  /** Custom ordered array of variable texts to send in body {{1}}, {{2}}, etc. */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
 export type ChallengeWhatsAppPayload = MorningExpertSessionPayload;
 
-/**
- * Send WhatsApp Morning Expert Session template message to a recipient via OwnChat.
- */
 const DEFAULT_EXPERT_SESSION_TEMPLATE_NAME = "experts_morning_session_reminder";
 const DEFAULT_CHALLENGE_TEMPLATE_NAME = DEFAULT_EXPERT_SESSION_TEMPLATE_NAME;
 
@@ -496,7 +438,6 @@ export async function sendMorningExpertSessionNotification(
   };
   const { notificationType } = payload;
 
-  // 1. Build Header Parameters (Only if explicitly supplied; experts_morning_session_reminder has no header variables)
   let headerParams: Array<{ type: string; text: string }> = [];
   if (payload.headerParameters && payload.headerParameters.length > 0) {
     headerParams = payload.headerParameters.map((t) => ({ type: "text", text: String(t || "") }));
@@ -504,18 +445,12 @@ export async function sendMorningExpertSessionNotification(
     headerParams = [{ type: "text", text: recipientName }];
   }
 
-  // 2. Build Body Parameters
   let bodyParamTexts: string[] = [];
 
   if (payload.customParameters && payload.customParameters.length > 0) {
     bodyParamTexts = payload.customParameters;
   } else {
-    // Official Reminder Template for Tomorrow's Session:
-    // Dear {{1}}, 😊
-    // This is a gentle reminder regarding tomorrow’s session: 📅
-    // 🎯 *Challenge*: {{2}}
-    // ✍️ *Activity*: {{3}}
-    // *💡 Mindset Nugget:* {{4}}
+
     bodyParamTexts = [
       recipientName,
       sessionData.challenge?.trim() || "N/A",
@@ -525,7 +460,7 @@ export async function sendMorningExpertSessionNotification(
   }
 
   const bodyParameters = bodyParamTexts.map((text) => {
-    // WhatsApp template text parameters reject empty strings, newlines, tabs, and 4+ consecutive spaces
+
     const cleaned = String(text !== undefined && text !== null ? text : "")
       .replace(/[\r\n\t]+/g, " ")
       .replace(/ {4,}/g, "   ")
@@ -622,13 +557,6 @@ export async function sendMorningExpertSessionNotification(
 
 export const sendChallengeWhatsAppNotification = sendMorningExpertSessionNotification;
 
-// ═══════════════════════════════════════════════════════════════════════════
-// HELPER UTILITIES: IST Date Formatter & Team Phone Number Resolvers
-// ═══════════════════════════════════════════════════════════════════════════
-
-/**
- * Formats a Date or timestamp string into IST: "DD-MM-YYYY hh:mm A" (e.g., "26-09-2026 04:52 PM")
- */
 export function formatISTDateTime(dateSource?: Date | string | number): string {
   try {
     const d = dateSource ? new Date(dateSource) : new Date();
@@ -658,11 +586,6 @@ export function formatISTDateTime(dateSource?: Date | string | number): string {
   }
 }
 
-/**
- * Retrieve sanitized recipient phone numbers for team notifications.
- * Merges numbers from WEBINAR_CONFIG.notifyTeam and environment variable NOTIFY_TEAM_NUMBERS.
- * Numbers are normalized to 12 digits (with "91" prefix, without "+").
- */
 export function getNotifyTeamNumbers(): string[] {
   const configList = (((WEBINAR_CONFIG as unknown) as Record<string, unknown>).notifyTeam || []) as readonly string[];
   const envList = (
@@ -687,9 +610,8 @@ export function getNotifyTeamNumbers(): string[] {
   return uniqueNumbers;
 }
 
-/** In-memory cache to prevent duplicate WhatsApp template dispatches (5 minute TTL) */
 const recentDispatches = new Map<string, number>();
-const DEDUPE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const DEDUPE_TTL_MS = 5 * 60 * 1000;
 
 export function shouldSkipDuplicateNotification(templateName: string, phone: string, dedupeKey?: string): boolean {
   if (!dedupeKey || !dedupeKey.trim()) return false;
@@ -705,7 +627,6 @@ export function shouldSkipDuplicateNotification(templateName: string, phone: str
 
   recentDispatches.set(cacheKey, now);
 
-  // Periodic cleanup
   if (recentDispatches.size > 2000) {
     for (const [k, time] of recentDispatches.entries()) {
       if (now - time > DEDUPE_TTL_MS * 2) {
@@ -717,9 +638,6 @@ export function shouldSkipDuplicateNotification(templateName: string, phone: str
   return false;
 }
 
-/**
- * Core OwnChat WhatsApp template dispatcher with multi-language fallback
- */
 export async function sendOwnChatRawTemplate(options: {
   phone: string;
   recipientName?: string;
@@ -764,7 +682,6 @@ export async function sendOwnChatRawTemplate(options: {
   const formattedPhone = normalizeWhatsAppPhone(trimmedOptPhone);
   const recipientName = (options.recipientName || "").trim() || "Participant";
 
-  // Prevent duplicate dispatch within 5 minutes for the same order/payment
   if (options.dedupeKey && shouldSkipDuplicateNotification(templateName, formattedPhone, options.dedupeKey)) {
     console.log(
       `${logTag} Skipped duplicate dispatch of '${templateName}' to ${formattedPhone} (Dedupe Key: '${options.dedupeKey}' already sent)`
@@ -772,13 +689,11 @@ export async function sendOwnChatRawTemplate(options: {
     return { success: true, result: { status: "duplicate_skipped", dedupeKey: options.dedupeKey } };
   }
 
-  // Build header parameters if provided
   let headerComponents: Array<{ type: string; text: string }> = [];
   if (options.headerParameters && options.headerParameters.length > 0) {
     headerComponents = options.headerParameters.map((t) => ({ type: "text", text: String(t ?? "") }));
   }
 
-  // Build body parameters
   const bodyComponents = (options.bodyParameters || []).map((t) => ({
     type: "text",
     text: String(t !== undefined && t !== null ? t : ""),
@@ -874,58 +789,39 @@ export async function sendOwnChatRawTemplate(options: {
   };
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 1. L1 REGISTRATION SUCCESS TEMPLATE (For User/Participant: l1_registration_success)
-// ═══════════════════════════════════════════════════════════════════════════
-//
-// Approved Template in OwnChat for Registered User:
-// Name: l1_registration_success
-// Category: UTILITY
-// Language: en_US
-//
-// Body Variables (4 parameters):
-//   {{1}} = Name (e.g. Participant)
-//   {{2}} = Payment ID (e.g. pay_...)
-//   {{3}} = Amount (e.g. 1499)
-//   {{4}} = Support Contact (e.g. +91 80566 53254)
-
 export const TEMPLATE_L1_USER_SUCCESS = "l1_registration_success";
 const getDefaultL1FeeStr = () => String(WEBINAR_CONFIG.l1ProgramFee || 1499);
 
 export interface L1RegistrationSuccessPayload {
-  /** Recipient phone number (participant mobile number) */
+
   phone: string;
-  /** Participant Name ({{1}}) */
+
   name: string;
-  /** Razorpay Payment ID ({{2}}) */
+
   paymentId: string;
-  /** Amount in INR ({{3}}, default: "1499") */
+
   amount?: string | number;
-  /** Support team contact ({{4}}, default: "+91 80566 53254") */
+
   supportContact?: string;
-  /** Order ID / Booking ID (optional reference) */
+
   orderId?: string;
   bookingId?: string;
-  /** Optional participant contact alias */
+
   contact?: string;
-  /** Optional payment timestamp */
+
   paidAt?: string;
-  /** Template name override (default: "l1_registration_success") */
+
   templateName?: string;
-  /** Template lang override (default: "en_US") */
+
   templateLang?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
-/**
- * Send WhatsApp confirmation message to the registered participant (Customer/User).
- * Template: "l1_registration_success" (4 variables: [Name, Payment ID, Amount, Support Contact])
- */
 export async function sendL1RegistrationSuccessNotification(
   payload: L1RegistrationSuccessPayload
 ): Promise<{ success: boolean; result?: unknown; error?: string; payloadSent?: unknown }> {
@@ -962,45 +858,38 @@ export async function sendL1RegistrationSuccessNotification(
   });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 1B. L1 USER DROPPED / FAILED TEMPLATE (For User/Participant: l1_registration_dropped)
-// ═══════════════════════════════════════════════════════════════════════════
 export const TEMPLATE_L1_USER_DROPPED = "l1_registration_dropped";
 
 export interface L1UserDroppedPayload {
-  /** Recipient mobile number (User/Participant) */
+
   phone: string;
-  /** Participant Name ({{1}}) */
+
   name: string;
-  /** Order ID / Reference (optional {{2}}) */
+
   orderId?: string;
   bookingId?: string;
   paymentId?: string;
-  /** Amount in INR (default: "1499") */
+
   amount?: string | number;
-  /** Resume URL / Registration link */
+
   resumeUrl?: string;
   paymentUrl?: string;
-  /** Support team contact (default: "+91 93608 08833") */
+
   supportContact?: string;
-  /** Failed / Dropped reason */
+
   reason?: string;
-  /** Template name override (default: process.env.OWNCHAT_L1_DROPPED_TEMPLATE_NAME || "l1_registration_dropped") */
+
   templateName?: string;
-  /** Template lang override (default: "en_US") */
+
   templateLang?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
-/**
- * Send WhatsApp recovery / incomplete registration notification to the participant (User).
- * Template: "l1_registration_dropped" (or "l1_registration_failed")
- */
 export async function sendL1UserDroppedNotification(
   payload: L1UserDroppedPayload
 ): Promise<{ success: boolean; result?: unknown; error?: string; payloadSent?: unknown }> {
@@ -1024,7 +913,6 @@ export async function sendL1UserDroppedNotification(
     process.env.NEXT_PUBLIC_SUPPORT_PHONE ||
     "+91 80566 53254";
 
-  // Parameter counts configurable via OWNCHAT_L1_DROPPED_PARAMS_COUNT (default: 4)
   const paramCount = process.env.OWNCHAT_L1_DROPPED_PARAMS_COUNT || "4";
   let bodyParameters: string[] = [];
 
@@ -1037,7 +925,7 @@ export async function sendL1UserDroppedNotification(
   } else if (paramCount === "3") {
     bodyParameters = [recipientName, resumeLink, supportContact];
   } else {
-    // Default 4 variables: [Name, Order ID, Resume Link, Support Contact]
+
     bodyParameters = [recipientName, orderId, resumeLink, supportContact];
   }
 
@@ -1055,51 +943,37 @@ export async function sendL1UserDroppedNotification(
   });
 }
 
-// Alias for convenience
 export const sendL1UserFailedNotification = sendL1UserDroppedNotification;
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 2. L1 TEAM NOTIFICATION TEMPLATES (Approved in OwnChat)
-// ═══════════════════════════════════════════════════════════════════════════
 export const TEMPLATE_L1_TEAM_SUCCESS = "l1_registration_success_notifier";
 export const TEMPLATE_L1_TEAM_DROPPED = "l1_registration_dropped_notifier";
 export const TEMPLATE_L1_TEAM_FAILED = "l1_registration_failed_notifier";
 
-// ── Team Success Alert (l1_registration_success_notifier) ───────────────────
-// Approved Template:
-// ✅ {{1}} Successfully Registered L1 Program 🎉
-// Contact: {{2}}
-// Amount Paid: ₹{{3}}
-// Payment ID: {{4}}
-// Paid At: {{5}}
-// Status: Paid & Confirmed ✅
-// Regards, HealthEazy System 🌿
-
 export interface L1RegistrationSuccessNotifierPayload {
-  /** Recipient phone number (team member) */
+
   phone: string;
-  /** Participant Name ({{1}}) */
+
   name: string;
-  /** Participant Contact / Phone ({{2}}) */
+
   contact?: string;
-  /** Amount Paid ({{3}}, default: "1499") */
+
   amount?: string | number;
-  /** Razorpay Payment ID ({{4}}) */
+
   paymentId: string;
-  /** Paid At Timestamp ({{5}}, default: formatted IST now) */
+
   paidAt?: string;
-  /** Order ID / Booking ID (optional reference) */
+
   orderId?: string;
   bookingId?: string;
-  /** Template name override (default: "l1_registration_success_notifier") */
+
   templateName?: string;
-  /** Template lang override (default: "en_US") */
+
   templateLang?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
@@ -1144,40 +1018,29 @@ export async function sendL1RegistrationSuccessNotifier(
   });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 3. L1 REGISTRATION DROPPED TEMPLATE (l1_registration_dropped_notifier)
-// ═══════════════════════════════════════════════════════════════════════════
-//
-// Approved Template:
-// ⚠️{{1}} Dropped L1 Program Registration! 🙄
-// Contact: {{2}}
-// Dropped At: {{3}}
-// Assumed Reason : {{4}}
-// Regards, HealthEazy System  🌿
-
 export interface L1RegistrationDroppedPayload {
-  /** Recipient phone number (team member) */
+
   phone: string;
-  /** Participant Name ({{1}}) */
+
   name: string;
-  /** Participant Contact / Phone ({{2}}) */
+
   contact?: string;
-  /** Dropped At Timestamp ({{3}}, default: formatted IST now) */
+
   droppedAt?: string;
-  /** Assumed Reason ({{4}}) */
+
   reason?: string;
-  /** Order ID / Booking ID (optional reference) */
+
   orderId?: string;
   bookingId?: string;
-  /** Template name override */
+
   templateName?: string;
-  /** Template lang override (default: en_US) */
+
   templateLang?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
@@ -1216,43 +1079,31 @@ export async function sendL1RegistrationDroppedNotification(
   });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 4. L1 REGISTRATION FAILED TEMPLATE (l1_registration_failed_notifier)
-// ═══════════════════════════════════════════════════════════════════════════
-//
-// Approved Template:
-// ❌ {{1}}, Failed L1 Program Registration ! 😞
-// Contact: {{2}}
-// Amount: ₹{{3}}
-// Time: {{4}}
-// Failed Reason (Assumed): {{5}}
-// Regards, HealthEazy System 🌿
-
 export interface L1RegistrationFailedPayload {
-  /** Recipient phone number (team member) */
+
   phone: string;
-  /** Participant Name ({{1}}) */
+
   name: string;
-  /** Participant Contact / Phone ({{2}}) */
+
   contact?: string;
-  /** Amount ({{3}}, default: "1499") */
+
   amount?: string | number;
-  /** Failed At Time ({{4}}, default: formatted IST now) */
+
   time?: string;
-  /** Failed Reason (Assumed) ({{5}}) */
+
   reason?: string;
-  /** Order ID / Booking ID / Payment ID (optional reference) */
+
   orderId?: string;
   paymentId?: string;
-  /** Template name override */
+
   templateName?: string;
-  /** Template lang override (default: en_US) */
+
   templateLang?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
-  /** Dynamic URL button parameter */
+
   buttonUrlParam?: string;
 }
 
@@ -1298,15 +1149,6 @@ export async function sendL1RegistrationFailedNotification(
   });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// TEAM NOTIFICATION BROADCAST DISPATCHERS
-// Broadcasts WhatsApp alert messages to all numbers in WEBINAR_CONFIG.notifyTeam
-// ═══════════════════════════════════════════════════════════════════════════
-
-/**
- * Send WhatsApp alert to all team numbers when a participant successfully registers for L1.
- * Template: "l1_registration_success_notifier" (5 variables)
- */
 export async function notifyTeamL1Success(data: {
   name: string;
   phone: string;
@@ -1345,16 +1187,12 @@ export async function notifyTeamL1Success(data: {
       errors.push({ phone: teamPhone, error: res.error || "Unknown error" });
     }
 
-    // Short throttle between team dispatches
     await new Promise((r) => setTimeout(r, 150));
   }
 
   return { total: teamNumbers.length, sent: sentCount, errors };
 }
 
-/**
- * Send WhatsApp alert to all team numbers when a participant drops / dismisses L1 checkout.
- */
 export async function notifyTeamL1Dropped(data: {
   name: string;
   phone: string;
@@ -1397,9 +1235,6 @@ export async function notifyTeamL1Dropped(data: {
   return { total: teamNumbers.length, sent: sentCount, errors };
 }
 
-/**
- * Send WhatsApp alert to all team numbers when an L1 payment transaction fails.
- */
 export async function notifyTeamL1Failed(data: {
   name: string;
   phone: string;
@@ -1446,45 +1281,38 @@ export async function notifyTeamL1Failed(data: {
   return { total: teamNumbers.length, sent: sentCount, errors };
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 4. WEBINAR DROPPED LEAD RECOVERY TEMPLATE (dropped)
-// ═══════════════════════════════════════════════════════════════════════════
-
 export interface DroppedLeadNotificationPayload {
-  /** Recipient phone number (10 digits or with +91) */
+
   phone: string;
-  /** Recipient name ({{1}}) */
+
   name: string;
-  /** Order ID / Reference ID ({{2}}) */
+
   orderId?: string;
   bookingId?: string;
-  /** Resume URL / Registration checkout link ({{3}}) */
+
   resumeUrl?: string;
-  /** Support team contact ({{4}}, default: "+91 93608 08833") */
+
   supportContact?: string;
-  /** Status string (optional reference) */
+
   status?: string;
-  /** Amount in INR (optional reference) */
+
   amount?: string | number;
-  /** Reason of drop / incomplete payment (optional reference) */
+
   reason?: string;
-  /** WhatsApp template name (default: process.env.OWNCHAT_DROPPED_TEMPLATE_NAME || "dropped") */
+
   templateName?: string;
-  /** Template language code (default: process.env.OWNCHAT_DROPPED_TEMPLATE_LANG || process.env.OWNCHAT_TEMPLATE_LANG || "en_US") */
+
   templateLang?: string;
-  /** WhatsApp template category (e.g. "MARKETING" | "UTILITY", default: "MARKETING") */
+
   category?: string;
-  /** Dynamic URL button parameter if template has a button variable */
+
   buttonUrlParam?: string;
-  /** Custom parameter array to override standard body parameters */
+
   customParameters?: string[];
-  /** Header dynamic parameter texts */
+
   headerParameters?: string[];
 }
 
-/**
- * Send WhatsApp template message for dropped / incomplete checkout users (Webinar recovery).
- */
 export async function sendDroppedLeadNotification(
   payload: DroppedLeadNotificationPayload
 ): Promise<{ success: boolean; result?: unknown; error?: string; payloadSent?: unknown }> {
@@ -1520,10 +1348,4 @@ export async function sendDroppedLeadNotification(
     logTag: "[OwnChat Dropped Lead]",
   });
 }
-
-
-
-
-
-
 

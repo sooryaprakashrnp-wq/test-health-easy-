@@ -1,5 +1,5 @@
 import Link from "next/link";
-import styles from "../components/masterclass/masterclass.module.css";
+import styles from "../ui/Masterclass.module.css";
 
 export const metadata = {
   title: "Terms & Conditions",

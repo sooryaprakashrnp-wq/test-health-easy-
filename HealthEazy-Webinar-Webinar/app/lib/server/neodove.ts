@@ -29,9 +29,6 @@ export interface NeoDoveFreeLeadData {
   remarkDate?: string;
 }
 
-/**
- * Clean and format 10-digit mobile number as integer
- */
 function cleanMobileNumber(raw: string | number | undefined): number | string {
   if (!raw) return "";
   const digits = String(raw).replace(/\D/g, "").slice(-10);
@@ -39,9 +36,6 @@ function cleanMobileNumber(raw: string | number | undefined): number | string {
   return !isNaN(num) && digits.length === 10 ? num : digits;
 }
 
-/**
- * Format registration date to IST readable format: "4 Oct 2026, 6:57 AM"
- */
 function formatNeoDoveRegisteredAt(dateSource?: Date | string | number): string {
   try {
     const d = dateSource ? new Date(dateSource) : new Date();
@@ -71,9 +65,6 @@ function formatNeoDoveRegisteredAt(dateSource?: Date | string | number): string 
   }
 }
 
-/**
- * Send Free Webinar registration form details to NeoDove CRM Custom Webhook
- */
 export async function sendSuccessLeadToNeoDove(
   data: NeoDoveFreeLeadData
 ): Promise<{ success: boolean; error?: string }> {
@@ -101,20 +92,15 @@ export async function sendSuccessLeadToNeoDove(
   const paymentId = (data.paymentId || "FREE").trim();
   const registeredAt = formatNeoDoveRegisteredAt(data.registeredAt);
 
-  // Exact payload mapping for NeoDove lead structure (All dynamic content):
-  // 1. Lead Core: name, mobile
-  // 2. Custom Contact Properties: Occupation, Register No, Age, Town/City, Email Id, Payment Id, Registered At, Welcome Call, Whatsapp, Reminder Call Status, Reminder remarks, Remarks, Pain point, DB History, Medication, Registered For, HBA1C/DB
   const payload: Record<string, unknown> = {
     name,
     mobile,
 
-    // Custom Details
     "Occupation": occupation || "-",
     "Register No": registerId || "-",
     "Age": age || "-",
     "Town/City": location || "-",
 
-    // Other Details
     "Email Id": email || "-",
     "Payment Id": paymentId || "FREE",
     "Registered At": registeredAt || "-",

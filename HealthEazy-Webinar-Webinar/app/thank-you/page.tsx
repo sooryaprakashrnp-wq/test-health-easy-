@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Calendar, CheckCircle2, Clock, MessageCircle, Video } from "lucide-react";
 import { MASTERCLASS_CONTENT, type MasterclassLang } from "../lib/config/masterclassContent";
 import { WEBINAR_CONFIG } from "../webinar.config";
-import styles from "../components/masterclass/masterclass.module.css";
+import styles from "../ui/Masterclass.module.css";
 
 function ThankYouInner() {
   const searchParams = useSearchParams();

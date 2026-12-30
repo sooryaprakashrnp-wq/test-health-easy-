@@ -48,7 +48,6 @@ export function getFirebaseAnalytics(): Promise<Analytics | null> {
           });
       };
 
-      // Defer to idle callback so gtag.js doesn't compete with initial hydration & LCP
       let idleId: number | undefined;
       let timerId: ReturnType<typeof setTimeout> | undefined;
 
@@ -58,7 +57,6 @@ export function getFirebaseAnalytics(): Promise<Analytics | null> {
         timerId = setTimeout(init, 1000);
       }
 
-      // If user interacts before idle callback, initialize immediately
       const earlyInteractionHandler = () => {
         if (idleId && "cancelIdleCallback" in window) {
           window.cancelIdleCallback(idleId);

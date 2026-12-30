@@ -1,22 +1,3 @@
-/**
- * Google Sheets API — L1 (21 Days Remission Program) Leads Logger
- *
- * Dedicated logger for L1 registrations and dropped/failed checkouts.
- * Target Sheet ID: 1PIgV3Q0GcALn3VOAVYzOAZdp3TEAXlci5fcA3ZffbmQ
- *
- * Columns:
- * 1. S.No (Only assigned for Paid Success)
- * 2. Name
- * 3. Mobile No (Whatsapp)
- * 4. Email
- * 5. Order ID
- * 6. Payment ID
- * 7. Amount
- * 8. Timestamp
- * 9. Status
- * 10. Failed / Dropped Reason
- */
-
 import { google } from "googleapis";
 import { WEBINAR_CONFIG } from "../../webinar.config";
 
@@ -53,12 +34,8 @@ export interface L1LeadData {
   timestamp?: string;
 }
 
-/** In-memory serial counter for L1 to prevent race conditions during rapid concurrent payments */
 let lastAssignedL1Seq = 0;
 
-/**
- * Helper to convert 0-indexed column number to Sheets letter (0 -> A, 9 -> J, 25 -> Z)
- */
 function colToLetter(colIndex: number): string {
   let temp = colIndex;
   let letter = "";
@@ -69,9 +46,6 @@ function colToLetter(colIndex: number): string {
   return letter || "A";
 }
 
-/**
- * Get authenticated Google Sheets client using Service Account credentials.
- */
 function getAuthClient() {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const privateKey = process.env.GOOGLE_PRIVATE_KEY;
@@ -110,9 +84,6 @@ function getAuthClient() {
   }
 }
 
-/**
- * Resolves the sheet tab title by preferred name (case-insensitive) or falls back to first/default tab.
- */
 async function resolveTab(
   sheets: ReturnType<typeof google.sheets>,
   spreadsheetId: string,
@@ -135,9 +106,6 @@ async function resolveTab(
   }
 }
 
-/**
- * Retrieves the primary sheet tab title (e.g. "L1 Leads", "Sheet1" or existing first tab).
- */
 async function getPrimarySheetTab(
   sheets: ReturnType<typeof google.sheets>,
   spreadsheetId: string
@@ -145,9 +113,6 @@ async function getPrimarySheetTab(
   return resolveTab(sheets, spreadsheetId, L1_LEADS_TAB);
 }
 
-/**
- * Ensure header row exists on the L1 sheet tab.
- */
 async function ensureHeaders(
   sheets: ReturnType<typeof google.sheets>,
   spreadsheetId: string,
@@ -179,14 +144,6 @@ async function ensureHeaders(
   }
 }
 
-/**
- * Computes the next sequential S.No for Paid Success registrations.
- * Reads the sheet and strictly identifies previous PAID leads:
- * - Only considers rows where Status (Col I) is "Paid" or "Success" (or Col F has a valid payment ID).
- * - Extracts valid integer S.No values (e.g. "1", "2", "3") matching strictly /^\s*(\d+)\s*$/.
- * - Calculates Math.max(maxPaidSeq, paidLeadsCount) + 1.
- * - If no previous paid leads exist in the sheet, starts from 1.
- */
 export async function getNextL1SerialNo(): Promise<number> {
   const spreadsheetId = L1_SHEET_ID;
   const auth = getAuthClient();
@@ -252,9 +209,6 @@ export async function getNextL1SerialNo(): Promise<number> {
   }
 }
 
-/**
- * Checks if an L1 payment has already been successfully recorded in the sheet.
- */
 export async function isL1PaymentAlreadyRecorded(paymentId: string): Promise<boolean> {
   if (!paymentId || !paymentId.trim()) return false;
 
@@ -275,8 +229,8 @@ export async function isL1PaymentAlreadyRecorded(paymentId: string): Promise<boo
     const cleanPaymentId = paymentId.trim().toLowerCase();
 
     for (const row of rows) {
-      const pId = String(row[5] || "").trim().toLowerCase(); // Col F: Payment ID
-      const status = String(row[8] || "").trim().toLowerCase(); // Col I: Status
+      const pId = String(row[5] || "").trim().toLowerCase();
+      const status = String(row[8] || "").trim().toLowerCase();
       if (pId === cleanPaymentId && (status === "success" || status === "paid")) {
         return true;
       }
@@ -288,18 +242,6 @@ export async function isL1PaymentAlreadyRecorded(paymentId: string): Promise<boo
   }
 }
 
-/**
- * Logs or updates an L1 Lead (Success / Paid / Dropped / Failed) in the Google Sheet.
- *
- * Rules:
- * - S.No is ONLY assigned for Paid Success (status = "Success" or "Paid").
- * - S.No is left empty ("") for Failed, Dropped, Cancelled, or Pending leads.
- * - If orderId already exists in sheet:
- *     - If previously dropped/failed and now paid success: updates the existing row and assigns S.No.
- *     - If already marked success: skips to prevent duplicate increments.
- *     - If updating dropped/failed status: updates existing row.
- * - If orderId does not exist: appends a new row to the sheet.
- */
 export async function logL1Lead(
   data: L1LeadData
 ): Promise<{ success: boolean; sNo?: number | string; updatedRange?: string; message?: string }> {
@@ -349,22 +291,21 @@ export async function logL1Lead(
         hour12: true,
       });
 
-    // Check existing rows for matching Order ID or Payment ID
     const existingRes = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `${tabTitle}!A2:J`,
     });
 
     const rows = existingRes.data.values || [];
-    let existingRowIndex = -1; // 0-based relative to A2 (so sheet row number is existingRowIndex + 2)
+    let existingRowIndex = -1;
     let existingSNo = "";
     let existingStatus = "";
 
     if (cleanOrderId || cleanPaymentId) {
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        const rowOrderId = String(row[4] || "").trim(); // Col E: Order ID
-        const rowPaymentId = String(row[5] || "").trim(); // Col F: Payment ID
+        const rowOrderId = String(row[4] || "").trim();
+        const rowPaymentId = String(row[5] || "").trim();
 
         if (
           (cleanOrderId && rowOrderId === cleanOrderId) ||
@@ -378,7 +319,6 @@ export async function logL1Lead(
       }
     }
 
-    // Check if already recorded as paid success
     if (existingRowIndex >= 0 && /^(success|paid)$/i.test(existingStatus) && isPaidSuccess) {
       console.log(
         `[L1 Google Sheets] Lead with Order ID ${cleanOrderId} / Payment ID ${cleanPaymentId} already recorded as Success (S.No: ${existingSNo}). Skipping duplicate write.`
@@ -399,7 +339,7 @@ export async function logL1Lead(
         finalSNo = await getNextL1SerialNo();
       }
     } else {
-      // S.No only assigned for paid success
+
       finalSNo = "";
     }
 
@@ -417,7 +357,7 @@ export async function logL1Lead(
     ];
 
     if (existingRowIndex >= 0) {
-      // Update the existing row
+
       const targetRowNum = existingRowIndex + 2;
       const updateRange = `${tabTitle}!A${targetRowNum}:J${targetRowNum}`;
 
@@ -440,7 +380,7 @@ export async function logL1Lead(
         updatedRange: updateRes.data.updatedRange || updateRange,
       };
     } else {
-      // Append a new row to the sheet
+
       const appendRes = await sheets.spreadsheets.values.append({
         spreadsheetId,
         range: `${tabTitle}!A:J`,
@@ -471,7 +411,6 @@ export async function logL1Lead(
   }
 }
 
-/** In-memory serial counter for Other Payments to prevent race conditions */
 let lastAssignedOtherSeq = 0;
 
 export interface OtherPaymentData {
@@ -486,9 +425,6 @@ export interface OtherPaymentData {
   timestamp?: string;
 }
 
-/**
- * Computes next sequential S.No for Other Payments tab.
- */
 export async function getNextOtherPaymentSerialNo(): Promise<number> {
   const spreadsheetId = L1_SHEET_ID;
   const auth = getAuthClient();
@@ -554,9 +490,6 @@ export async function getNextOtherPaymentSerialNo(): Promise<number> {
   }
 }
 
-/**
- * Checks if a payment has already been successfully recorded in the Other Payments tab.
- */
 export async function isOtherPaymentAlreadyRecorded(paymentId: string): Promise<boolean> {
   if (!paymentId || !paymentId.trim()) return false;
 
@@ -577,8 +510,8 @@ export async function isOtherPaymentAlreadyRecorded(paymentId: string): Promise<
     const cleanPaymentId = paymentId.trim().toLowerCase();
 
     for (const row of rows) {
-      const pId = String(row[5] || "").trim().toLowerCase(); // Col F: Payment ID
-      const status = String(row[8] || "").trim().toLowerCase(); // Col I: Status
+      const pId = String(row[5] || "").trim().toLowerCase();
+      const status = String(row[8] || "").trim().toLowerCase();
       if (pId === cleanPaymentId && (status === "success" || status === "paid")) {
         return true;
       }
@@ -590,10 +523,6 @@ export async function isOtherPaymentAlreadyRecorded(paymentId: string): Promise<
   }
 }
 
-/**
- * Logs a payment (Razorpay QR / Payment Link / other non-L1 payments) to the "Other Payments" sheet tab.
- * No WhatsApp message is ever sent for these payments.
- */
 export async function logOtherPayment(
   data: OtherPaymentData
 ): Promise<{ success: boolean; sNo?: number | string; updatedRange?: string; message?: string }> {
@@ -640,7 +569,6 @@ export async function logOtherPayment(
         hour12: true,
       });
 
-    // Check existing rows for matching Order ID or Payment ID
     const existingRes = await sheets.spreadsheets.values.get({
       spreadsheetId,
       range: `${tabTitle}!A2:J`,
@@ -654,8 +582,8 @@ export async function logOtherPayment(
     if (cleanOrderId || cleanPaymentId) {
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        const rowOrderId = String(row[4] || "").trim(); // Col E: Order ID
-        const rowPaymentId = String(row[5] || "").trim(); // Col F: Payment ID
+        const rowOrderId = String(row[4] || "").trim();
+        const rowPaymentId = String(row[5] || "").trim();
 
         if (
           (cleanOrderId && rowOrderId === cleanOrderId) ||

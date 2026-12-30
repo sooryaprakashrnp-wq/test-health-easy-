@@ -5,50 +5,50 @@ import dynamic from "next/dynamic";
 import { useLanguage } from "./context/LanguageContext";
 import { MASTERCLASS_CONTENT } from "./lib/config/masterclassContent";
 import { FEATURE_FLAGS } from "./lib/config/features";
-import MasterclassHero from "./components/masterclass/MasterclassHero";
-import styles from "./components/masterclass/masterclass.module.css";
+import MasterclassHero from "./ui/MasterclassHero";
+import styles from "./ui/Masterclass.module.css";
 
 const WhyJoinSection = dynamic(
-  () => import("./components/masterclass/WhyJoinSection")
+  () => import("./ui/WhyJoinSection")
 );
 const WhatMakesDifferentSection = dynamic(
-  () => import("./components/masterclass/WhatMakesDifferentSection")
+  () => import("./ui/WhatMakesDifferentSection")
 );
 const DiabetesQuizSection = dynamic(
-  () => import("./components/masterclass/DiabetesQuizSection")
+  () => import("./ui/DiabetesQuizSection")
 );
 const SouthIndianFoodSection = dynamic(
-  () => import("./components/masterclass/SouthIndianFoodSection")
+  () => import("./ui/SouthIndianFoodSection")
 );
 const OutcomesSection = dynamic(
-  () => import("./components/masterclass/OutcomesSection")
+  () => import("./ui/OutcomesSection")
 );
 const SyllabusSection = dynamic(
-  () => import("./components/masterclass/SyllabusSection")
+  () => import("./ui/SyllabusSection")
 );
 const BonusAssetsSection = dynamic(
-  () => import("./components/masterclass/BonusAssetsSection")
+  () => import("./ui/BonusAssetsSection")
 );
 const ExpertTeamSection = dynamic(
-  () => import("./components/masterclass/ExpertTeamSection")
+  () => import("./ui/ExpertTeamSection")
 );
 const TestimonialsSection = dynamic(
-  () => import("./components/masterclass/TestimonialsSection")
+  () => import("./ui/TestimonialsSection")
 );
 const BeforeYouJoinSection = dynamic(
-  () => import("./components/masterclass/BeforeYouJoinSection")
+  () => import("./ui/BeforeYouJoinSection")
 );
 const FinalCtaSection = dynamic(
-  () => import("./components/masterclass/FinalCtaSection")
+  () => import("./ui/FinalCtaSection")
 );
 const MasterclassFooter = dynamic(
-  () => import("./components/masterclass/MasterclassFooter")
+  () => import("./ui/MasterclassFooter")
 );
 const FloatingCountdownBar = dynamic(
-  () => import("./components/masterclass/FloatingCountdownBar")
+  () => import("./ui/FloatingCountdownBar")
 );
 const MasterclassModal = dynamic(
-  () => import("./components/masterclass/MasterclassModal"),
+  () => import("./ui/MasterclassModal"),
   { ssr: false }
 );
 

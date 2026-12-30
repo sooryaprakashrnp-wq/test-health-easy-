@@ -8,9 +8,6 @@ export interface CalendarOptions {
   endDate?: Date | string;
 }
 
-/**
- * Formats a Date object into Google Calendar UTC format (YYYYMMDDTHHmmssZ).
- */
 export function formatToGoogleCalDate(date: Date): string {
   return date
     .toISOString()
@@ -18,15 +15,11 @@ export function formatToGoogleCalDate(date: Date): string {
     .replace(/\.\d{3}/, "");
 }
 
-/**
- * Generates a full Google Calendar template URL based on WEBINAR_CONFIG and optional overrides (English).
- */
 export function generateGoogleCalendarUrl(options: CalendarOptions = {}): string {
   const title = options.title || WEBINAR_CONFIG.calendarTitle;
   const details = options.details || WEBINAR_CONFIG.calendarDescription;
   const location = options.location || WEBINAR_CONFIG.calendarLocation;
 
-  // Resolve Start & End Date
   const startInput =
     options.startDate ||
     WEBINAR_CONFIG.eventStartIST ||
