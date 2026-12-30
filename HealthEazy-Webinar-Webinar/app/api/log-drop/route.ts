@@ -8,11 +8,11 @@
  * Logs the user to the "Dropped" tab in Google Sheets.
  */
 
-import { appendDropped } from "@/app/lib/googleSheets";
+import { appendDropped } from "@/app/lib/server/googleSheets";
 import {
   sendToOwnChatPaidWebhook,
   sendDroppedLeadNotification,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 
 export const dynamic = "force-dynamic";
 

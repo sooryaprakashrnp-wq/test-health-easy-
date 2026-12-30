@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface BonusAssetsSectionProps {

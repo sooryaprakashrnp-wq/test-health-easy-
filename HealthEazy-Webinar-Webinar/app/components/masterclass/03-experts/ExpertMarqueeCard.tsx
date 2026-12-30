@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import type { ExpertCard } from "../../../lib/masterclassContent";
+import type { ExpertCard } from "../../../lib/config/masterclassContent";
 import styles from "../ExpertTeamMarquee.module.css";
 
 interface ExpertMarqueeCardProps {

@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import type { MasterclassCopy, MasterclassLang } from "../../lib/masterclassContent";
-import ExpertMarqueeCard from "./experts/ExpertMarqueeCard";
+import type { MasterclassCopy, MasterclassLang } from "../../lib/config/masterclassContent";
+import ExpertMarqueeCard from "./03-experts/ExpertMarqueeCard";
 import styles from "./ExpertTeamMarquee.module.css";
 
 interface ExpertTeamSectionProps {

@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { MEETING_SYSTEM_BASE_URL, getMeetingSystemHeaders } from "@/app/lib/meetingSystem";
+import { MEETING_SYSTEM_BASE_URL, getMeetingSystemHeaders } from "@/app/lib/server/meetingSystem";
 
 export const dynamic = "force-dynamic";
 

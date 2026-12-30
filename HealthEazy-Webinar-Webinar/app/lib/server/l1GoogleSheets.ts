@@ -18,7 +18,7 @@
  */
 
 import { google } from "googleapis";
-import { WEBINAR_CONFIG } from "../webinar.config";
+import { WEBINAR_CONFIG } from "../../webinar.config";
 
 export const L1_SHEET_ID =
   process.env.L1_GOOGLE_SHEET_ID ||

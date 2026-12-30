@@ -7,7 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import MetaPixel from "./components/MetaPixel";
 import CampaignTracker from "./components/CampaignTracker";
 import { WEBINAR_CONFIG } from "./webinar.config";
-import { FEATURE_FLAGS } from "./lib/features";
+import { FEATURE_FLAGS } from "./lib/config/features";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",

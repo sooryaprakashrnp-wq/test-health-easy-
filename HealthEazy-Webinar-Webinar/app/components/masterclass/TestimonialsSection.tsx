@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface TestimonialsSectionProps {

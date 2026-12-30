@@ -6,12 +6,12 @@
  */
 
 import crypto from "crypto";
-import { logL1Lead } from "@/app/lib/l1GoogleSheets";
+import { logL1Lead } from "@/app/lib/server/l1GoogleSheets";
 import {
   sendL1RegistrationSuccessNotification,
   notifyTeamL1Success,
   formatISTDateTime,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 interface L1VerifyBody {

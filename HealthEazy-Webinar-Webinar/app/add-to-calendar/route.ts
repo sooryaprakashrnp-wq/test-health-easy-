@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateGoogleCalendarUrl } from "@/app/lib/calendar";
+import { generateGoogleCalendarUrl } from "@/app/lib/server/calendar";
 
 export const dynamic = "force-dynamic";
 

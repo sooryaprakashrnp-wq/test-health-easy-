@@ -1,4 +1,4 @@
-import { updateWhatsappTrackerAction } from "@/app/lib/googleSheets";
+import { updateWhatsappTrackerAction } from "@/app/lib/server/googleSheets";
 
 export const dynamic = "force-dynamic";
 

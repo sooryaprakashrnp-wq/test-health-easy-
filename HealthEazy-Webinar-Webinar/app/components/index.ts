@@ -1,27 +1,17 @@
-// Auto-generated master component barrel export
+// Active shared component barrel export (unused legacy components removed)
 export { default as CampaignTracker } from "./CampaignTracker";
-export { default as CheckpointTracker } from "./CheckpointTracker";
-export { default as DiabetesReality } from "./DiabetesReality";
 export { default as DiabetesStatsTicker } from "./DiabetesStatsTicker";
 export { default as FAQ } from "./FAQ";
 export { default as Footer } from "./Footer";
-export { default as HealthEazyMethod } from "./HealthEazyMethod";
 export { default as Hero } from "./Hero";
-export { default as LazyViewportSection } from "./LazyViewportSection";
-export { default as LiveRegistrationToast } from "./LiveRegistrationToast";
 export { default as MetaPixel } from "./MetaPixel";
 export { default as Navbar } from "./Navbar";
-export { default as NextMasterclass } from "./NextMasterclass";
 export { default as PatientStories } from "./PatientStories";
 export { default as ProgramForWhom } from "./ProgramForWhom";
 export { default as RegistrationModal } from "./RegistrationModal";
 export { default as RemissionExperts } from "./RemissionExperts";
 export { default as RemissionSecrets } from "./RemissionSecrets";
-export { default as StickyMasterclassCTA } from "./StickyMasterclassCTA";
 export { default as Testimonials } from "./Testimonials";
-export { default as TestimonialsMarquee } from "./TestimonialsMarquee";
-export { default as TextTicker } from "./TextTicker";
 export { default as Transformation } from "./Transformation";
 export { default as VideoTestimonials } from "./VideoTestimonials";
-export { default as WallOfLove } from "./WallOfLove";
 export { default as WebinarHost } from "./WebinarHost";

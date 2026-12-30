@@ -6,7 +6,7 @@
  */
 
 import Razorpay from "razorpay";
-import { logL1Lead } from "@/app/lib/l1GoogleSheets";
+import { logL1Lead } from "@/app/lib/server/l1GoogleSheets";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 export const dynamic = "force-dynamic";

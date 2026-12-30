@@ -17,7 +17,7 @@ import {
 import styles from "./NriProgram.module.css";
 import RegistrationModal from "../components/RegistrationModal";
 import { useLanguage } from "../context/LanguageContext";
-import { CTASource, trackCTAClick } from "../lib/analytics";
+import { CTASource, trackCTAClick } from "../lib/client/analytics";
 import { NRI_CONFIG } from "../nri.config";
 
 const NRI_TARGET_ISO = NRI_CONFIG.eventStartIST || NRI_CONFIG.eventDateISO;

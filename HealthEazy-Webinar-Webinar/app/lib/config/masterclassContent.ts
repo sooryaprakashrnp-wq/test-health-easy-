@@ -1,4 +1,4 @@
-import { WEBINAR_CONFIG } from "../webinar.config";
+import { WEBINAR_CONFIG } from "../../webinar.config";
 
 export type MasterclassLang = "ta" | "en";
 

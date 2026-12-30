@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Language, ContentData, getContent, languagesList } from "../services/contentService";
-import { trackLanguageSwitch, trackLanguageView } from "../lib/analytics";
+import { trackLanguageSwitch, trackLanguageView } from "../lib/client/analytics";
 import { NRI_CONFIG } from "../nri.config";
 
 interface LanguageContextType {

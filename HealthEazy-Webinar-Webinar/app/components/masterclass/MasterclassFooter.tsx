@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface MasterclassFooterProps {

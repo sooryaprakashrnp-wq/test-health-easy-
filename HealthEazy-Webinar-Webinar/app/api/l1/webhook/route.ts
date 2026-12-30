@@ -15,13 +15,13 @@ import {
   isL1PaymentAlreadyRecorded,
   logOtherPayment,
   isOtherPaymentAlreadyRecorded,
-} from "@/app/lib/l1GoogleSheets";
+} from "@/app/lib/server/l1GoogleSheets";
 import {
   sendL1RegistrationSuccessNotification,
   sendL1UserDroppedNotification,
   notifyTeamL1Success,
   notifyTeamL1Failed,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 export const dynamic = "force-dynamic";

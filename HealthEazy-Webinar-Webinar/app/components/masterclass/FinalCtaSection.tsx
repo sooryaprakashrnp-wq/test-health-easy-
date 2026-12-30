@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface FinalCtaSectionProps {

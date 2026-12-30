@@ -14,13 +14,13 @@ import {
   isPaymentAlreadyRecorded,
   appendDropped,
   markDroppedAsConverted,
-} from "@/app/lib/googleSheets";
+} from "@/app/lib/server/googleSheets";
 import {
   logL1Lead,
   isL1PaymentAlreadyRecorded,
   logOtherPayment,
   isOtherPaymentAlreadyRecorded,
-} from "@/app/lib/l1GoogleSheets";
+} from "@/app/lib/server/l1GoogleSheets";
 import {
   sendWhatsAppNotification,
   sendToOwnChatPaidWebhook,
@@ -29,7 +29,7 @@ import {
   notifyTeamL1Success,
   notifyTeamL1Failed,
   sendDroppedLeadNotification,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 export const dynamic = "force-dynamic";

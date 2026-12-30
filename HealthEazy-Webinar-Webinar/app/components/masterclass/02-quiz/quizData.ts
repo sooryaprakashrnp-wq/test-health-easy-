@@ -1,4 +1,4 @@
-import type { MasterclassLang } from "../../../lib/masterclassContent";
+import type { MasterclassLang } from "../../../lib/config/masterclassContent";
 
 export interface QuizQuestion {
   question: string;

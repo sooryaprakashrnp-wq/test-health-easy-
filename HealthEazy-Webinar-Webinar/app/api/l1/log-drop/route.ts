@@ -9,13 +9,13 @@
  * - Columns: S.No | Name | Mobile No (Whatsapp) | Email | Order ID | Payment ID | Amount | Timestamp | Status | Failed / Dropped Reason
  */
 
-import { logL1Lead } from "@/app/lib/l1GoogleSheets";
+import { logL1Lead } from "@/app/lib/server/l1GoogleSheets";
 import {
   sendL1UserDroppedNotification,
   notifyTeamL1Dropped,
   notifyTeamL1Failed,
   formatISTDateTime,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 export const dynamic = "force-dynamic";

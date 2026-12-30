@@ -1,4 +1,4 @@
-import { updateDroppedLeadAction } from "@/app/lib/googleSheets";
+import { updateDroppedLeadAction } from "@/app/lib/server/googleSheets";
 
 export const dynamic = "force-dynamic";
 

@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { forwardMeetingSystemPost } from "@/app/lib/meetingSystem";
+import { forwardMeetingSystemPost } from "@/app/lib/server/meetingSystem";
 
 export const dynamic = "force-dynamic";
 

@@ -10,9 +10,9 @@
  * — this endpoint is best-effort and does NOT block that navigation.
  */
 
-import { appendRegistration, getNextBookingId } from "@/app/lib/googleSheets";
-import { sendToOwnChatFreeWebhook } from "@/app/lib/ownchat";
-import { sendSuccessLeadToNeoDove } from "@/app/lib/neodove";
+import { appendRegistration, getNextBookingId } from "@/app/lib/server/googleSheets";
+import { sendToOwnChatFreeWebhook } from "@/app/lib/server/ownchat";
+import { sendSuccessLeadToNeoDove } from "@/app/lib/server/neodove";
 import { NRI_CONFIG } from "@/app/nri.config";
 
 

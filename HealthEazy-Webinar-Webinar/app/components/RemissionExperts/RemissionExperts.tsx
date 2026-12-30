@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import styles from "./RemissionExperts.module.css";
 import { useLanguage } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 
 interface RemissionExpertsProps {
   onRegisterClick?: (source?: CTASource) => void;

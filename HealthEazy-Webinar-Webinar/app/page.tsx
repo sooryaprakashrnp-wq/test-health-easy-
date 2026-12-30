@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "./context/LanguageContext";
-import { MASTERCLASS_CONTENT } from "./lib/masterclassContent";
-import { FEATURE_FLAGS } from "./lib/features";
+import { MASTERCLASS_CONTENT } from "./lib/config/masterclassContent";
+import { FEATURE_FLAGS } from "./lib/config/features";
 import MasterclassHero from "./components/masterclass/MasterclassHero";
 import styles from "./components/masterclass/masterclass.module.css";
 

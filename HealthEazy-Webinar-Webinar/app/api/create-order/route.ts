@@ -1,5 +1,5 @@
 import Razorpay from "razorpay";
-import { getNextBookingId } from "@/app/lib/googleSheets";
+import { getNextBookingId } from "@/app/lib/server/googleSheets";
 
 export const dynamic = "force-dynamic";
 

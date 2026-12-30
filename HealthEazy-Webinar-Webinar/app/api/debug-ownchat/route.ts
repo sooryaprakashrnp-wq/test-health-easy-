@@ -11,7 +11,7 @@ import {
   notifyTeamL1Failed,
   getNotifyTeamNumbers,
   formatISTDateTime,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import { WEBINAR_CONFIG } from "@/app/webinar.config";
 
 export async function GET(request: Request) {

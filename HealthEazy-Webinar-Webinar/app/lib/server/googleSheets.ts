@@ -9,7 +9,7 @@
  */
 
 import { google } from "googleapis";
-import { WEBINAR_CONFIG } from "../webinar.config";
+import { WEBINAR_CONFIG } from "../../webinar.config";
 
 interface RegistrationData {
   name: string;

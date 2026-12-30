@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { captureCampaign } from "../../lib/campaign";
-import { FEATURE_FLAGS } from "../../lib/features";
+import { captureCampaign } from "../../lib/client/campaign";
+import { FEATURE_FLAGS } from "../../lib/config/features";
 
 /**
  * Lightweight campaign tracker that captures UTM/campaign query params
@@ -27,7 +27,7 @@ export default function CampaignTracker() {
     const sendEvent = () => {
       if (sent) return;
       sent = true;
-      import("../../lib/analytics")
+      import("../../lib/client/analytics")
         .then(({ trackEvent }) => {
           trackEvent("campaign_visit", {
             campaign_name: campaign,

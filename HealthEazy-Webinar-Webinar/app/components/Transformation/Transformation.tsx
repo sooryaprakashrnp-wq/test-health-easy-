@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { X, Check, Sparkle, ArrowRight, MoveHorizontal } from "lucide-react";
 import styles from "./Transformation.module.css";
 import { useLanguage, getConsultationCtaText } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 
 interface TransformationProps {
   onRegisterClick?: (source?: CTASource) => void;

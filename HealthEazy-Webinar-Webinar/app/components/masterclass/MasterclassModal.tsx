@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
-import type { MasterclassCopy, MasterclassLang } from "../../lib/masterclassContent";
+import type { MasterclassCopy, MasterclassLang } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface MasterclassModalProps {

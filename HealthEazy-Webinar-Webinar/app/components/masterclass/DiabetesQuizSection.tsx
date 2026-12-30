@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import type { MasterclassLang } from "../../lib/masterclassContent";
+import type { MasterclassLang } from "../../lib/config/masterclassContent";
 import { SectionHeader } from "./shared";
-import { QUIZ_DATA, QuizIntro, QuizQuestionCard, QuizResult } from "./quiz";
+import { QUIZ_DATA, QuizIntro, QuizQuestionCard, QuizResult } from "./02-quiz";
 import styles from "./HealthEazySections.module.css";
 
 interface DiabetesQuizSectionProps {

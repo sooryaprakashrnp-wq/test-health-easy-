@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import styles from "./VideoTestimonials.module.css";
 import { useLanguage, getConsultationCtaText } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 import { usePaidMode } from "../../hooks/usePaidMode";
 
 interface VideoTestimonialsProps {

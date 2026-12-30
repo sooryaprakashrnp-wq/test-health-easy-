@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { WEBINAR_CONFIG } from "../../webinar.config";
-import type { MasterclassLang } from "../../lib/masterclassContent";
+import type { MasterclassLang } from "../../lib/config/masterclassContent";
 import { padTime, useCountdown } from "./hooks/useCountdown";
 import styles from "./HealthEazySections.module.css";
 

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import styles from "./Testimonials.module.css";
 import { useLanguage } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 import { usePaidMode } from "../../hooks/usePaidMode";
 
 interface TestimonialsProps {

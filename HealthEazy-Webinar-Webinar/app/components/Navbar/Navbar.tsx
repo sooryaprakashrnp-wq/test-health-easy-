@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Sparkles, ArrowRight, Flame } from "lucide-react";
 import styles from "./Navbar.module.css";
 import { useLanguage, getConsultationCtaText } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 import { usePaidMode } from "../../hooks/usePaidMode";
 
 interface NavbarProps {

@@ -2,14 +2,14 @@ import {
   getMorningExpertSessionData,
   updateMorningExpertSessionStatus,
   MorningExpertSessionData,
-} from "@/app/lib/googleSheets";
+} from "@/app/lib/server/googleSheets";
 import {
   sendMorningExpertSessionNotification,
-} from "@/app/lib/ownchat";
+} from "@/app/lib/server/ownchat";
 import {
   resolveExpertsFromSheet,
   ExpertInfo,
-} from "@/app/lib/experts.config";
+} from "@/app/lib/config/experts.config";
 
 export const dynamic = "force-dynamic";
 

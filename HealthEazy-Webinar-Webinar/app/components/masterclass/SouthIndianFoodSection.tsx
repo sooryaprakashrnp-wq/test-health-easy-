@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { MasterclassLang } from "../../lib/masterclassContent";
+import type { MasterclassLang } from "../../lib/config/masterclassContent";
 import { SOUTH_INDIAN_FOOD_DATA } from "./data/sectionsData";
 import { SectionHeader, TextCard } from "./shared";
 import styles from "./HealthEazySections.module.css";

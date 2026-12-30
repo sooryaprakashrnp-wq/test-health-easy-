@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Hero.module.css";
 import { useLanguage, getConsultationCtaText } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 
 interface HeroProps {
     enableSeesawAnimation?: boolean;

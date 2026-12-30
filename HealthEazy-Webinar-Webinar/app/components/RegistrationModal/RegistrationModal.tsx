@@ -26,12 +26,12 @@ import {
   trackRegistrationDrop,
   trackWhatsAppClick,
   CTASource,
-} from "../../lib/analytics";
+} from "../../lib/client/analytics";
 import { usePaidMode } from "../../hooks/usePaidMode";
 import { WEBINAR_CONFIG } from "../../webinar.config";
 import { NRI_CONFIG } from "../../nri.config";
-import { generateGoogleCalendarUrl } from "../../lib/calendar";
-import { getStoredCampaign } from "../../lib/campaign";
+import { generateGoogleCalendarUrl } from "../../lib/server/calendar";
+import { getStoredCampaign } from "../../lib/client/campaign";
 
 // Primary source: WEBINAR_CONFIG (updated per-webinar in code).
 // Override: NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL env var (for zero-deploy link changes).

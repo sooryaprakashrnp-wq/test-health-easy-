@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 import { useLanguage } from "../../context/LanguageContext";
-import { trackWhatsAppClick } from "../../lib/analytics";
+import { trackWhatsAppClick } from "../../lib/client/analytics";
 
 interface FooterProps {
   onRegisterClick?: () => void;

@@ -16,8 +16,8 @@ import {
   getNextBookingId,
   isPaymentAlreadyRecorded,
   markDroppedAsConverted,
-} from "@/app/lib/googleSheets";
-import { sendToOwnChatPaidWebhook } from "@/app/lib/ownchat";
+} from "@/app/lib/server/googleSheets";
+import { sendToOwnChatPaidWebhook } from "@/app/lib/server/ownchat";
 
 interface VerifyPaymentBody {
   razorpay_order_id: string;

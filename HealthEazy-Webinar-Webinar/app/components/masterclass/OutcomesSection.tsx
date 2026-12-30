@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
 import styles from "./masterclass.module.css";
 
 interface OutcomesSectionProps {

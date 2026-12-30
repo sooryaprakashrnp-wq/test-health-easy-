@@ -2,16 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import type { MasterclassCopy } from "../../lib/masterclassContent";
-import DoctorPortraitCard from "./hero/DoctorPortraitCard";
-import HeroContent from "./hero/HeroContent";
-import HeroInfoBar from "./hero/HeroInfoBar";
-import HeroLeaves from "./hero/HeroLeaves";
-import HeroNavbar from "./hero/HeroNavbar";
-import type { NavLinkItem } from "./hero/HeroNavbar";
+import type { MasterclassCopy } from "../../lib/config/masterclassContent";
+import DoctorPortraitCard from "./01-hero/DoctorPortraitCard";
+import HeroContent from "./01-hero/HeroContent";
+import HeroInfoBar from "./01-hero/HeroInfoBar";
+import HeroLeaves from "./01-hero/HeroLeaves";
+import HeroNavbar from "./01-hero/HeroNavbar";
+import type { NavLinkItem } from "./01-hero/HeroNavbar";
 import styles from "./MasterclassHero.module.css";
 
-const MobileNavDrawer = dynamic(() => import("./hero/MobileNavDrawer"), {
+const MobileNavDrawer = dynamic(() => import("./01-hero/MobileNavDrawer"), {
   ssr: false,
 });
 

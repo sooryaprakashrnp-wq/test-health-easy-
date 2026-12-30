@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
 import styles from "./ProgramForWhom.module.css";
 import { useLanguage } from "../../context/LanguageContext";
-import { trackCTAClick, CTASource } from "../../lib/analytics";
+import { trackCTAClick, CTASource } from "../../lib/client/analytics";
 
 const profileImages = [
   "/for-whom/medication.webp",
